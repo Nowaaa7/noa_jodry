@@ -6,7 +6,7 @@
   <title>Noa Jodry — Projets &amp; Homelab</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=6">
+  <link rel="stylesheet" href="assets/css/style.css?v=7">
   <link rel="icon" type="image/png" href="assets/favicon.png">
 </head>
 <body>
@@ -20,57 +20,53 @@
         <span class="navbar-toggler-icon"></span>
       </button>
       <div class="collapse navbar-collapse" id="navCollapse">
-        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+        <ul class="navbar-nav mx-auto align-items-lg-center">
           <li class="nav-item"><a class="nav-link" href="index.html">Accueil</a></li>
           <li class="nav-item"><a class="nav-link" href="cv.html">CV</a></li>
           <li class="nav-item"><a class="nav-link" href="competences.html">Compétences &amp; AC</a></li>
           <li class="nav-item"><a class="nav-link active" href="projets.html">Projets &amp; Homelab</a></li>
-          <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
-            <a class="btn btn-outline-light btn-sm px-3" href="https://github.com/Nowaaa7" target="_blank" rel="noopener">
-              <i class="bi bi-github me-1"></i> GitHub
-            </a>
-          </li>
-          <li class="nav-item ms-lg-1 mt-2 mt-lg-0">
-            <a class="btn btn-primary btn-sm px-3" href="https://www.linkedin.com/in/noa-jodry-8a71953a7/" target="_blank" rel="noopener">
-              <i class="bi bi-linkedin me-1"></i> LinkedIn
-            </a>
-          </li>
         </ul>
+        <div class="d-flex gap-2 mt-2 mt-lg-0">
+          <a class="btn btn-outline-light btn-sm px-3" href="https://github.com/Nowaaa7" target="_blank" rel="noopener">
+            <i class="bi bi-github me-1"></i> GitHub
+          </a>
+          <a class="btn btn-primary btn-sm px-3" href="https://www.linkedin.com/in/noa-jodry-8a71953a7/" target="_blank" rel="noopener">
+            <i class="bi bi-linkedin me-1"></i> LinkedIn
+          </a>
+        </div>
       </div>
     </div>
   </nav>
 
   <main class="container py-5 mt-4">
-    <header class="text-center mx-auto mb-5 reveal" style="max-width: 740px;">
-      <div class="hero-pill mb-3">Réalisations SAÉ &amp; Infrastructure Personnelle</div>
-      <h1 class="display-5 fw-bold name-gradient mb-3">Projets &amp; Homelab</h1>
-      <p class="lead text-muted mb-4" style="font-size: 1.02rem;">
-        Projets réseau, sécurité, développement full-stack et expérimentations auto-hébergées sur mon serveur ThinkPad.
+    <header class="mb-5 reveal">
+      <h1 class="store-headline mb-2">
+        Projets. <span class="text-muted fw-semibold" style="font-size: clamp(1.4rem, 2.8vw, 2.1rem);">SAÉ académiques &amp; Homelab personnel.</span>
+      </h1>
+      <p class="text-muted mb-4" style="max-width: 620px;">
+        Passe sur les filtres pour faire glisser la bulle Liquid Glass et trier mes réalisations par domaine.
       </p>
 
       <div class="segmented-control">
-        <button class="btn btn-primary project-filter-btn" data-filter="all">Tous</button>
-        <button class="btn btn-outline-light project-filter-btn" data-filter="homelab">Homelab</button>
-        <button class="btn btn-outline-light project-filter-btn" data-filter="reseau">Réseaux &amp; VoIP</button>
-        <button class="btn btn-outline-light project-filter-btn" data-filter="cyber">Cybersécurité</button>
-        <button class="btn btn-outline-light project-filter-btn" data-filter="dev">Dev &amp; Data</button>
+        <button class="btn project-filter-btn active-filter" data-filter="all">Tous</button>
+        <button class="btn project-filter-btn" data-filter="homelab">Homelab</button>
+        <button class="btn project-filter-btn" data-filter="reseau">Réseaux &amp; VoIP</button>
+        <button class="btn project-filter-btn" data-filter="cyber">Cybersécurité</button>
+        <button class="btn project-filter-btn" data-filter="dev">Dev &amp; Data</button>
       </div>
     </header>
 
     <div class="row g-4">
 
-      <!-- Carte Vedette : Homelab ThinkPad -->
+      <!-- Projet Vedette : Homelab -->
       <div class="col-12 project-item reveal" data-category="homelab dev cyber">
-        <div class="card p-4 p-md-5 hover-lift project-card">
+        <div class="apple-card apple-tint-sky p-4 p-md-5 hover-lift project-card">
           <div class="row g-4 align-items-center">
             <div class="col-lg-7">
-              <div class="d-flex align-items-center gap-2 mb-3">
-                <span class="badge bg-primary project-badge-top">Infrastructure Personnelle</span>
-                <span class="text-muted small">2025 — 2026</span>
-              </div>
+              <div class="apple-eyebrow">Infrastructure personnelle · 2025 — 2026</div>
               <h2 class="h3 fw-bold mb-2">Serveur Homelab Linux &amp; Conteneurisation Docker</h2>
-              <p class="text-muted mb-3">
-                Reconditionnement d'un Lenovo ThinkPad en serveur headless 24/7 sécurisé (SSH Ed25519, UFW, Fail2ban). Hébergement de microservices isolés via Docker Compose, supervision Portainer et sauvegardes automatisées.
+              <p class="mb-3" style="color: #3a3a40;">
+                Reconditionnement d'un Lenovo ThinkPad en serveur headless 24/7 sécurisé (SSH Ed25519, UFW, Fail2ban). Hébergement de microservices Docker Compose, supervision Portainer et sauvegardes automatisées.
               </p>
               <div class="d-flex flex-wrap gap-1">
                 <span class="skill-tag">Linux Mint Server</span>
@@ -83,7 +79,7 @@
             <div class="col-lg-5">
               <details class="topology-details">
                 <summary>
-                  <span><i class="bi bi-diagram-3 me-2"></i>Voir la topologie ASCII du Homelab</span>
+                  <span><i class="bi bi-diagram-3 me-2"></i>Topologie ASCII du Homelab</span>
                   <i class="bi bi-chevron-down"></i>
                 </summary>
 <pre class="ascii-diagram">[ WAN ] --(WireGuard / HTTPS)--&gt; [ UFW + Fail2ban ]
@@ -100,15 +96,12 @@
         </div>
       </div>
 
-      <!-- Projet 2 : Nos Escapades -->
+      <!-- Projet 2 -->
       <div class="col-lg-4 project-item reveal" data-category="dev homelab">
-        <div class="card p-4 h-100 hover-lift project-card">
-          <div class="d-flex justify-content-between align-items-center mb-3">
-            <div class="icon-squircle"><i class="bi bi-map"></i></div>
-            <span class="badge bg-secondary rounded-pill">Full-Stack</span>
-          </div>
-          <h2 class="h5 fw-bold mb-2">Application « Nos Escapades »</h2>
-          <p class="text-muted small mb-4">
+        <div class="apple-card apple-tint-rose p-4 h-100 hover-lift project-card">
+          <div class="apple-eyebrow">Web Full-Stack</div>
+          <h2 class="h4 fw-bold mb-2">Nos Escapades</h2>
+          <p class="small mb-4" style="color: #3a3a40;">
             Carnet de voyages interactif et responsive connecté à une base PostgreSQL / Supabase auto-hébergée sur mon serveur local.
           </p>
           <div class="mt-auto d-flex flex-wrap gap-1">
@@ -119,15 +112,12 @@
         </div>
       </div>
 
-      <!-- Projet 3 : Veille n8n -->
+      <!-- Projet 3 -->
       <div class="col-lg-4 project-item reveal delay-1" data-category="homelab dev cyber">
-        <div class="card p-4 h-100 hover-lift project-card">
-          <div class="d-flex justify-content-between align-items-center mb-3">
-            <div class="icon-squircle"><i class="bi bi-robot"></i></div>
-            <span class="badge bg-primary rounded-pill">NetDevOps</span>
-          </div>
-          <h2 class="h5 fw-bold mb-2">Pipeline de Veille Cyber n8n</h2>
-          <p class="text-muted small mb-4">
+        <div class="apple-card apple-tint-violet p-4 h-100 hover-lift project-card">
+          <div class="apple-eyebrow">Automatisation · NetDevOps</div>
+          <h2 class="h4 fw-bold mb-2">Veille Cyber n8n</h2>
+          <p class="small mb-4" style="color: #3a3a40;">
             Curation automatisée d'alertes CERT-FR et CVE critiques via webhooks n8n et diffusion structurée sur Discord.
           </p>
           <div class="mt-auto d-flex flex-wrap gap-1">
@@ -139,15 +129,12 @@
         </div>
       </div>
 
-      <!-- Projet 4 : IPBX Asterisk -->
+      <!-- Projet 4 -->
       <div class="col-lg-4 project-item reveal delay-2" data-category="reseau">
-        <div class="card p-4 h-100 hover-lift project-card">
-          <div class="d-flex justify-content-between align-items-center mb-3">
-            <div class="icon-squircle"><i class="bi bi-telephone"></i></div>
-            <span class="badge bg-secondary rounded-pill">R2.04 VoIP</span>
-          </div>
-          <h2 class="h5 fw-bold mb-2">IPBX d'Entreprise Asterisk</h2>
-          <p class="text-muted small mb-4">
+        <div class="apple-card apple-tint-mint p-4 h-100 hover-lift project-card">
+          <div class="apple-eyebrow">R2.04 · Téléphonie IP</div>
+          <h2 class="h4 fw-bold mb-2">IPBX Asterisk</h2>
+          <p class="small mb-4" style="color: #3a3a40;">
             Serveur VoIP sous Linux Alpine, configuration du Dialplan SIP/RTP et auto-provisioning TFTP de postes Cisco en XML.
           </p>
           <div class="mt-auto d-flex flex-wrap gap-1">
@@ -158,33 +145,29 @@
         </div>
       </div>
 
-      <!-- Dossiers Techniques & Scripts Python -->
+      <!-- Livrables PDF & Python -->
       <div class="col-12 project-item reveal" data-category="reseau dev">
-        <div class="card p-4 hover-lift project-card">
-          <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
-            <div>
-              <span class="text-primary small fw-semibold text-uppercase">Livrables Académiques</span>
-              <h2 class="h5 fw-bold mb-0 mt-1">Comptes-Rendus Techniques &amp; Scripts Python (SAÉ 1.05)</h2>
-            </div>
-          </div>
-          <div class="d-flex flex-wrap gap-2 mt-2">
+        <div class="apple-card p-4 hover-lift project-card">
+          <div class="apple-eyebrow">Livrables académiques</div>
+          <h2 class="h5 fw-bold mb-3">Comptes-Rendus Techniques &amp; Scripts Python (SAÉ 1.05)</h2>
+          <div class="d-flex flex-wrap gap-2">
             <a href="assets/Compte-Rendu%20TP1%20R203.pdf" target="_blank" class="btn btn-outline-light btn-sm px-3">
-              <i class="bi bi-file-earmark-pdf me-1"></i> TP1 R203 — Services Réseaux
+              <i class="bi bi-file-earmark-pdf text-danger me-1"></i> TP1 R203 — Services Réseaux
             </a>
             <a href="assets/R101_TP6_Jodry_Noa.pdf" target="_blank" class="btn btn-outline-light btn-sm px-3">
-              <i class="bi bi-file-earmark-pdf me-1"></i> TP6 R101 — Initiation Réseaux
+              <i class="bi bi-file-earmark-pdf text-danger me-1"></i> TP6 R101 — Initiation Réseaux
             </a>
             <a href="assets/TP3-R104-2025_v3.pdf" target="_blank" class="btn btn-outline-light btn-sm px-3">
-              <i class="bi bi-file-earmark-pdf me-1"></i> TP3 R104 — Électronique
+              <i class="bi bi-file-earmark-pdf text-danger me-1"></i> TP3 R104 — Électronique
             </a>
             <a href="assets/TP4-R104-2025_v4.pdf" target="_blank" class="btn btn-outline-light btn-sm px-3">
-              <i class="bi bi-file-earmark-pdf me-1"></i> TP4 R104 — Électronique
+              <i class="bi bi-file-earmark-pdf text-danger me-1"></i> TP4 R104 — Électronique
             </a>
             <a href="assets/main.py" target="_blank" class="btn btn-outline-light btn-sm px-3">
-              <i class="bi bi-filetype-py me-1"></i> main.py
+              <i class="bi bi-filetype-py text-primary me-1"></i> main.py
             </a>
             <a href="assets/make_chart.py" target="_blank" class="btn btn-outline-light btn-sm px-3">
-              <i class="bi bi-filetype-py me-1"></i> make_chart.py
+              <i class="bi bi-filetype-py text-primary me-1"></i> make_chart.py
             </a>
           </div>
         </div>
@@ -202,6 +185,6 @@
   <button id="backToTop" title="Remonter en haut"><i class="bi bi-arrow-up"></i></button>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="assets/js/main.js?v=6"></script>
+  <script src="assets/js/main.js?v=7"></script>
 </body>
 </html>
