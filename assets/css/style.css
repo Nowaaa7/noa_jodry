@@ -53,11 +53,9 @@ body::before {
   height: 100vh;
   z-index: -1;
   pointer-events: none;
-  opacity: 0.55;
-  transition: opacity 0.35s ease;
+  opacity: 0.65;
+  transition: opacity 0.3s ease;
 }
-
-#ascii-bg.fx-off { opacity: 0; }
 
 h1, h2, h3, h4, h5, h6, .navbar-brand {
   font-family: 'Outfit', sans-serif;
@@ -100,8 +98,8 @@ code, .mono {
   right: auto;
   transform: translateX(-50%);
   width: calc(100% - 24px);
-  max-width: 1180px;
-  background: rgba(17, 17, 21, 0.8);
+  max-width: 1200px;
+  background: rgba(17, 17, 21, 0.82);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
   border: 1px solid var(--border-subtle);
@@ -109,6 +107,7 @@ code, .mono {
   padding: 0.65rem 1.25rem;
   box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
   transition: all 0.3s ease;
+  z-index: 1030;
 }
 
 #mainNavbar.scrolled {
@@ -143,10 +142,10 @@ code, .mono {
 .navbar-nav .nav-link {
   color: var(--text-muted) !important;
   font-weight: 500;
-  padding: 0.45rem 0.9rem !important;
+  padding: 0.45rem 0.85rem !important;
   border-radius: var(--radius-pill);
   transition: all 0.25s ease;
-  font-size: 0.92rem;
+  font-size: 0.9rem;
 }
 
 .navbar-nav .nav-link:hover {
@@ -160,30 +159,142 @@ code, .mono {
   box-shadow: inset 0 0 0 1px rgba(225, 29, 72, 0.38);
 }
 
-/* Bouton Toggle pilule FX */
-#asciiToggleBtn {
+/* ================= STUDIO MENU FOND ASCII ================= */
+.ascii-menu-wrapper {
+  position: relative;
+}
+
+#asciiMenuBtn {
   font-family: 'JetBrains Mono', monospace;
   font-size: 0.78rem;
   font-weight: 600;
-  padding: 0.34rem 0.85rem;
-  border-radius: 999px;
+  padding: 0.36rem 0.9rem;
+  border-radius: var(--radius-pill);
   border: 1px solid rgba(225, 29, 72, 0.45);
   background: rgba(225, 29, 72, 0.16);
   color: #fda4af;
   cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
   transition: all 0.25s ease;
   white-space: nowrap;
 }
 
-#asciiToggleBtn:hover {
+#asciiMenuBtn:hover, #asciiMenuBtn.open {
   background: rgba(225, 29, 72, 0.3);
+  color: #fff;
+  box-shadow: 0 0 16px rgba(225, 29, 72, 0.28);
+}
+
+#asciiMenuBtn.is-off {
+  color: var(--text-muted);
+  border-color: rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.ascii-menu-panel {
+  display: none;
+  position: absolute;
+  top: calc(100% + 14px);
+  right: 0;
+  width: 280px;
+  background: rgba(15, 15, 20, 0.96);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(225, 29, 72, 0.35);
+  border-radius: 20px;
+  padding: 1rem;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8);
+  z-index: 1050;
+  animation: popMenu 0.18s ease-out;
+}
+
+@media (max-width: 991.98px) {
+  .ascii-menu-panel {
+    position: static;
+    width: 100%;
+    margin-top: 0.6rem;
+  }
+}
+
+.ascii-menu-panel.show {
+  display: block;
+}
+
+@keyframes popMenu {
+  from { opacity: 0; transform: translateY(-6px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.ascii-menu-header {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  margin-bottom: 0.65rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.ascii-option-btn {
+  width: 100%;
+  text-align: left;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  padding: 0.55rem 0.75rem;
+  margin-bottom: 0.4rem;
+  color: var(--text-main);
+  font-size: 0.84rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.ascii-option-btn:hover {
+  background: rgba(255, 255, 255, 0.07);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.ascii-option-btn.active {
+  background: rgba(225, 29, 72, 0.18);
+  border-color: var(--crimson);
   color: #fff;
 }
 
-#asciiToggleBtn.is-off {
-  color: #a1a1aa;
-  border-color: rgba(255, 255, 255, 0.16);
-  background: rgba(255, 255, 255, 0.04);
+.ascii-option-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.68rem;
+  color: var(--crimson-soft);
+  background: rgba(225, 29, 72, 0.12);
+  padding: 0.12rem 0.45rem;
+  border-radius: 6px;
+}
+
+.ascii-slider-box {
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.ascii-slider-box label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 0.35rem;
+}
+
+.ascii-slider-box input[type="range"] {
+  width: 100%;
+  accent-color: var(--crimson);
+  cursor: pointer;
 }
 
 /* ================= BOUTONS PILULES ================= */
@@ -218,7 +329,7 @@ code, .mono {
 
 /* ================= CARTES BENTO + SPOTLIGHT ================= */
 .glass-card, .card, .profile-card, .sticky-card {
-  background: rgba(17, 17, 21, 0.88);
+  background: rgba(17, 17, 21, 0.86);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border: 1px solid var(--border-subtle);
@@ -321,7 +432,7 @@ main.container { padding-top: 4.5rem !important; }
 
 /* ================= TERMINAL & ASCII ================= */
 .terminal-window, .ascii-diagram-box {
-  background: rgba(12, 12, 16, 0.92);
+  background: rgba(12, 12, 16, 0.9);
   border: 1px solid var(--border-subtle);
   border-radius: 20px;
   overflow: hidden;
