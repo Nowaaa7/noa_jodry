@@ -146,4 +146,120 @@ document.addEventListener("DOMContentLoaded", () => {
       card.style.setProperty("--my", `${e.clientY - rect.top}px`);
     });
   });
+  // 10. Fond ASCII animé (vague topographique Crimson) + Toggle
+  initCrimsonAsciiWave();
 });
+
+function initCrimsonAsciiWave() {
+  const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let fxEnabled = localStorage.getItem("crimsonAsciiFx") !== "off" && !prefersReduced;
+
+  const canvas = document.createElement("canvas");
+  canvas.id = "ascii-bg";
+  if (!fxEnabled) canvas.classList.add("fx-off");
+  document.body.prepend(canvas);
+
+  // Injection du bouton pilule dans la navbar flottante
+  const navList = document.querySelector("#navCollapse .navbar-nav");
+  if (navList) {
+    const li = document.createElement("li");
+    li.className = "nav-item ms-lg-2 mt-2 mt-lg-0";
+    const btn = document.createElement("button");
+    btn.id = "asciiToggleBtn";
+    btn.type = "button";
+    btn.title = "Activer ou désactiver le fond ASCII animé";
+
+    const updateBtn = () => {
+      btn.textContent = fxEnabled ? "FX: ON" : "FX: OFF";
+      btn.classList.toggle("is-off", !fxEnabled);
+    };
+    updateBtn();
+
+    btn.addEventListener("click", () => {
+      fxEnabled = !fxEnabled;
+      localStorage.setItem("crimsonAsciiFx", fxEnabled ? "on" : "off");
+      canvas.classList.toggle("fx-off", !fxEnabled);
+      updateBtn();
+      if (fxEnabled) requestAnimationFrame(render);
+    });
+
+    li.appendChild(btn);
+    navList.appendChild(li);
+  }
+
+  const ctx = canvas.getContext("2d");
+  const ramp = " .·:-=+*#%@";
+  const cell = 24;
+  let cols = 0;
+  let rows = 0;
+  let mouse = { x: -999, y: -999 };
+  let lastFrame = 0;
+
+  const resize = () => {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    cols = Math.ceil(canvas.width / cell);
+    rows = Math.ceil(canvas.height / cell);
+  };
+
+  resize();
+  window.addEventListener("resize", resize);
+  window.addEventListener("mousemove", (e) => {
+    mouse.x = e.clientX;
+    mouse.y = e.clientY;
+  });
+
+  function render(time) {
+    if (!fxEnabled) return;
+    if (time - lastFrame < 48) {
+      requestAnimationFrame(render);
+      return;
+    }
+    lastFrame = time;
+
+    const t = time * 0.0012;
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.font = "13px 'JetBrains Mono', monospace";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+
+    for (let y = 0; y < rows; y++) {
+      for (let x = 0; x < cols; x++) {
+        const px = x * cell + cell / 2;
+        const py = y * cell + cell / 2;
+
+        // Onde organique douce
+        let val =
+          Math.sin(x * 0.16 + t) * 0.45 +
+          Math.cos(y * 0.14 - t * 0.85) * 0.35 +
+          Math.sin((x + y) * 0.1 + t * 0.6) * 0.2;
+
+        // Interaction douce avec le curseur
+        const dist = Math.hypot(px - mouse.x, py - mouse.y);
+        const boost = dist < 170 ? (1 - dist / 170) * 0.75 : 0;
+
+        const norm = Math.max(0, Math.min(1, (val + 1) / 2 + boost));
+        const idx = Math.floor(norm * (ramp.length - 1));
+        const ch = ramp[idx];
+
+        if (ch === " ") continue;
+
+        if (boost > 0.18) {
+          ctx.fillStyle = `rgba(251, 113, 133, ${0.22 + boost * 0.75})`; // Rose carmin au curseur
+        } else if (norm > 0.68) {
+          ctx.fillStyle = `rgba(225, 29, 72, ${0.14 + (norm - 0.68) * 0.6})`; // Crêtes rouge carmin
+        } else {
+          ctx.fillStyle = `rgba(161, 161, 170, ${0.06 + norm * 0.12})`; // Fond gris discret
+        }
+
+        ctx.fillText(ch, px, py);
+      }
+    }
+
+    requestAnimationFrame(render);
+  }
+
+  if (fxEnabled) {
+    requestAnimationFrame(render);
+  }
+ }
