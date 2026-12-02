@@ -60,6 +60,38 @@
       </div>
     </header>
 
+    <!-- Topologie Réseau Homelab en ASCII -->
+    <div class="ascii-diagram-box mb-5 reveal">
+      <div class="terminal-header">
+        <span class="term-dot term-red"></span>
+        <span class="term-dot term-yellow"></span>
+        <span class="term-dot term-green"></span>
+        <span class="ms-2 text-muted small">noa@homelab-thinkpad: ~/infra/topology.ascii</span>
+      </div>
+      <pre class="ascii-diagram">                ┌──────────────────────────┐
+                │      <span class="hl-cyan">INTERNET / WAN</span>      │
+                └────────────┬─────────────┘
+                             │ <span class="hl-warn">UDP 51820 (WireGuard) / HTTPS 443</span>
+                             ▼
+          ┌────────────────────────────────────────┐
+          │   <span class="hl-green">PARE-FEU UFW &amp; TUNNEL WIREGUARD</span>      │
+          │   SSH Ed25519 • Fail2ban actif         │
+          └──────────────────┬─────────────────────┘
+                             │
+                             ▼
+┌──────────────────────────────────────────────────────────┐
+│ <span class="hl-green">HOST : ThinkPad Server (Linux Mint Headless • 24/7)</span>      │
+├──────────────────────────────────────────────────────────┤
+│ ├── <span class="hl-cyan">[ Docker Engine + Portainer ]</span>                        │
+│ │     ├── Reverse Proxy &amp; Services Web                   │
+│ │     ├── PostgreSQL + Supabase (<span class="hl-cyber">Nos Escapades</span>)          │
+│ │     └── n8n (Veille RSS Cyber -&gt; Bot Discord)          │
+│ │                                                        │
+│ └── <span class="hl-cyan">[ Sécurité &amp; Persistance ]</span>                           │
+│       └── Cron + pg_dump quotidien • Volumes Docker      │
+└──────────────────────────────────────────────────────────┘</pre>
+    </div>
+    
     <div class="row g-4">
       
       <!-- Projet 1 : Homelab ThinkPad Server -->
@@ -159,7 +191,7 @@
           </div>
         </div>
       </div>
-      
+
       <!-- Projet 5 : Livrables Académiques & Scripts Python -->
       <div class="col-lg-12 project-item" data-category="reseau dev">
         <div class="card p-4 hover-lift project-card" style="border-color: rgba(139, 92, 246, 0.35);">
