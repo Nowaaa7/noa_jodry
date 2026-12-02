@@ -5,7 +5,7 @@ document.addEventListener("DOMContentLoaded", () => {
     yearSpan.textContent = new Date().getFullYear();
   }
 
-  // 2. Effet de scroll sur la Navbar et bouton BackToTop
+  // 2. Effet de scroll sur la Navbar flottante et bouton BackToTop
   const navbar = document.getElementById("mainNavbar");
   const backToTop = document.getElementById("backToTop");
 
@@ -96,9 +96,9 @@ document.addEventListener("DOMContentLoaded", () => {
       const placeholder = document.createElement("div");
       placeholder.className = "p-3 text-muted small d-flex align-items-center justify-content-center gap-2";
       placeholder.style.cssText =
-        "background: rgba(16, 185, 129, 0.06); border: 1px dashed rgba(16, 185, 129, 0.35); min-height: 90px; font-family: 'JetBrains Mono', monospace;";
+        "background: rgba(225, 29, 72, 0.06); border: 1px dashed rgba(225, 29, 72, 0.35); border-radius: 14px; min-height: 90px;";
       placeholder.innerHTML =
-        '<i class="bi bi-hourglass-split text-primary"></i> <span>[ TRACE_BUT2 : EN COURS D’INTÉGRATION ]</span>';
+        '<i class="bi bi-hourglass-split text-primary"></i> <span>Capture technique BUT 2 en cours d’intégration</span>';
       img.replaceWith(placeholder);
     };
 
@@ -108,7 +108,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  // 8. Lightbox pour agrandir les traces (images)
+  // 8. Lightbox pour agrandir les traces
   const lightbox = document.getElementById("lightbox");
   const lightboxImg = document.getElementById("lightbox-img");
   const lightboxClose = document.getElementById("lightbox-close");
@@ -138,106 +138,12 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // 9. Fond Canvas ASCII réseau interactif + Toggle [ FX: ON / OFF ]
-  initAsciiBackground();
-});
-
-function initAsciiBackground() {
-  const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let fxEnabled = localStorage.getItem("asciiFx") !== "off" && !prefersReduced;
-
-  // Création du canvas en arrière-plan
-  const canvas = document.createElement("canvas");
-  canvas.id = "ascii-bg";
-  if (!fxEnabled) canvas.classList.add("fx-off");
-  document.body.prepend(canvas);
-
-  // Injection automatique du bouton toggle dans la navbar
-  const navList = document.querySelector("#navCollapse .navbar-nav");
-  if (navList) {
-    const li = document.createElement("li");
-    li.className = "nav-item ms-lg-2 mt-2 mt-lg-0";
-    const btn = document.createElement("button");
-    btn.id = "asciiToggleBtn";
-    btn.type = "button";
-    btn.title = "Activer ou couper l'animation ASCII de fond";
-    const updateBtn = () => {
-      btn.textContent = fxEnabled ? "[ FX: ON ]" : "[ FX: OFF ]";
-      btn.classList.toggle("is-off", !fxEnabled);
-    };
-    updateBtn();
-
-    btn.addEventListener("click", () => {
-      fxEnabled = !fxEnabled;
-      localStorage.setItem("asciiFx", fxEnabled ? "on" : "off");
-      canvas.classList.toggle("fx-off", !fxEnabled);
-      updateBtn();
-      if (fxEnabled) requestAnimationFrame(draw);
+  // 9. Effet Spotlight doux au survol des cartes Bento
+  document.querySelectorAll(".card, .glass-card, .profile-card, .sticky-card").forEach((card) => {
+    card.addEventListener("mousemove", (e) => {
+      const rect = card.getBoundingClientRect();
+      card.style.setProperty("--mx", `${e.clientX - rect.left}px`);
+      card.style.setProperty("--my", `${e.clientY - rect.top}px`);
     });
-
-    li.appendChild(btn);
-    navList.appendChild(li);
-  }
-
-  const ctx = canvas.getContext("2d");
-  const chars = "0123456789ABCDEF.:/+-#><";
-  const fontSize = 15;
-  let cols = 0;
-  let drops = [];
-  let mouse = { x: -999, y: -999 };
-  let lastFrame = 0;
-
-  const resize = () => {
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
-    cols = Math.ceil(canvas.width / (fontSize * 1.4));
-    drops = Array.from({ length: cols }, () => Math.random() * -40);
-  };
-
-  resize();
-  window.addEventListener("resize", resize);
-  window.addEventListener("mousemove", (e) => {
-    mouse.x = e.clientX;
-    mouse.y = e.clientY;
   });
-
-  function draw(timestamp) {
-    if (!fxEnabled) return;
-    // Bridé à ~16 FPS pour rester ultra léger sur CPU/batterie
-    if (timestamp - lastFrame < 62) {
-      requestAnimationFrame(draw);
-      return;
-    }
-    lastFrame = timestamp;
-
-    ctx.fillStyle = "rgba(4, 6, 10, 0.14)";
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
-    ctx.font = `${fontSize}px 'JetBrains Mono', monospace`;
-
-    for (let i = 0; i < drops.length; i++) {
-      const x = i * fontSize * 1.4;
-      const y = drops[i] * fontSize;
-      const char = chars[Math.floor(Math.random() * chars.length)];
-
-      const dist = Math.hypot(x - mouse.x, y - mouse.y);
-      if (dist < 110) {
-        ctx.fillStyle = "#38bdf8"; // Cyan autour du curseur
-      } else {
-        ctx.fillStyle = Math.random() > 0.92 ? "#a78bfa" : "#10b981";
-      }
-
-      ctx.fillText(char, x, y);
-
-      if (y > canvas.height && Math.random() > 0.975) {
-        drops[i] = 0;
-      }
-      drops[i] += 0.85;
-    }
-
-    requestAnimationFrame(draw);
-  }
-
-  if (fxEnabled) {
-    requestAnimationFrame(draw);
-  }
-}
+});
