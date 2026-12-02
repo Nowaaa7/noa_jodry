@@ -105,6 +105,18 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+
+  // Gestion propre des traces BUT 2 en cours d'ajout (évite les icônes d'image cassées)
+  document.querySelectorAll('#sectionLevelBut2 .zoomable-image').forEach((img) => {
+    img.addEventListener('error', () => {
+      const placeholder = document.createElement('div');
+      placeholder.className = 'p-3 rounded-3 text-muted small d-flex align-items-center justify-content-center gap-2';
+      placeholder.style.cssText = 'background: rgba(139, 92, 246, 0.08); border: 1px dashed rgba(139, 92, 246, 0.35); min-height: 90px;';
+      placeholder.innerHTML = '<i class="bi bi-hourglass-split text-primary"></i> <span>Capture technique BUT 2 en cours d’intégration</span>';
+      img.replaceWith(placeholder);
+    });
+  });
+  
   // 7. Lightbox pour agrandir les traces (images)
   const lightbox = document.getElementById("lightbox");
   const lightboxImg = document.getElementById("lightbox-img");
