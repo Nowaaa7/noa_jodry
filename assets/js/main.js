@@ -1,9 +1,7 @@
 document.addEventListener("DOMContentLoaded", () => {
   // 1. Année automatique dans le footer
   const yearSpan = document.getElementById("year");
-  if (yearSpan) {
-    yearSpan.textContent = new Date().getFullYear();
-  }
+  if (yearSpan) yearSpan.textContent = new Date().getFullYear();
 
   // 2. Effet de scroll sur la Navbar flottante et bouton BackToTop
   const navbar = document.getElementById("mainNavbar");
@@ -11,9 +9,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   window.addEventListener("scroll", () => {
     navbar?.classList.toggle("scrolled", window.scrollY > 30);
-    if (backToTop) {
-      backToTop.style.display = window.scrollY > 300 ? "inline-flex" : "none";
-    }
+    if (backToTop) backToTop.style.display = window.scrollY > 300 ? "inline-flex" : "none";
   });
 
   backToTop?.addEventListener("click", () => {
@@ -21,18 +17,15 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   // 3. Animations d'apparition (.reveal)
-  const revealElements = document.querySelectorAll(".reveal");
   const revealObserver = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("active");
-        }
+        if (entry.isIntersecting) entry.target.classList.add("active");
       });
     },
     { threshold: 0.08 }
   );
-  revealElements.forEach((el) => revealObserver.observe(el));
+  document.querySelectorAll(".reveal").forEach((el) => revealObserver.observe(el));
 
   // 4. Switcher BUT1 / BUT2 sur competences.html
   const btnBut1 = document.getElementById("btnLevelBut1");
@@ -56,7 +49,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // 5. Recherche instantanée dans les AC (competences.html)
+  // 5. Recherche instantanée dans les AC
   const searchInput = document.getElementById("acSearchInput");
   if (searchInput) {
     searchInput.addEventListener("input", (e) => {
@@ -103,9 +96,7 @@ document.addEventListener("DOMContentLoaded", () => {
     };
 
     img.addEventListener("error", replaceWithPlaceholder);
-    if (img.complete && img.naturalWidth === 0) {
-      replaceWithPlaceholder();
-    }
+    if (img.complete && img.naturalWidth === 0) replaceWithPlaceholder();
   });
 
   // 8. Lightbox pour agrandir les traces
@@ -132,9 +123,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if (e.target === lightbox) closeLightbox();
     });
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && lightbox.classList.contains("active")) {
-        closeLightbox();
-      }
+      if (e.key === "Escape" && lightbox.classList.contains("active")) closeLightbox();
     });
   }
 
@@ -146,7 +135,8 @@ document.addEventListener("DOMContentLoaded", () => {
       card.style.setProperty("--my", `${e.clientY - rect.top}px`);
     });
   });
-  // 10. Fond ASCII animé (vague topographique Crimson) + Toggle
+
+  // 10. Fond ASCII animé (vague Crimson) + bouton FX
   initCrimsonAsciiWave();
 });
 
@@ -156,10 +146,11 @@ function initCrimsonAsciiWave() {
 
   const canvas = document.createElement("canvas");
   canvas.id = "ascii-bg";
+  // Double sécurité inline pour ne jamais pousser le contenu vers le bas
+  canvas.style.cssText = "position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: -1; pointer-events: none;";
   if (!fxEnabled) canvas.classList.add("fx-off");
   document.body.prepend(canvas);
 
-  // Injection du bouton pilule dans la navbar flottante
   const navList = document.querySelector("#navCollapse .navbar-nav");
   if (navList) {
     const li = document.createElement("li");
@@ -228,28 +219,24 @@ function initCrimsonAsciiWave() {
         const px = x * cell + cell / 2;
         const py = y * cell + cell / 2;
 
-        // Onde organique douce
-        let val =
+        const val =
           Math.sin(x * 0.16 + t) * 0.45 +
           Math.cos(y * 0.14 - t * 0.85) * 0.35 +
           Math.sin((x + y) * 0.1 + t * 0.6) * 0.2;
 
-        // Interaction douce avec le curseur
         const dist = Math.hypot(px - mouse.x, py - mouse.y);
         const boost = dist < 170 ? (1 - dist / 170) * 0.75 : 0;
 
         const norm = Math.max(0, Math.min(1, (val + 1) / 2 + boost));
-        const idx = Math.floor(norm * (ramp.length - 1));
-        const ch = ramp[idx];
-
+        const ch = ramp[Math.floor(norm * (ramp.length - 1))];
         if (ch === " ") continue;
 
         if (boost > 0.18) {
-          ctx.fillStyle = `rgba(251, 113, 133, ${0.22 + boost * 0.75})`; // Rose carmin au curseur
+          ctx.fillStyle = `rgba(251, 113, 133, ${0.22 + boost * 0.75})`;
         } else if (norm > 0.68) {
-          ctx.fillStyle = `rgba(225, 29, 72, ${0.14 + (norm - 0.68) * 0.6})`; // Crêtes rouge carmin
+          ctx.fillStyle = `rgba(225, 29, 72, ${0.14 + (norm - 0.68) * 0.6})`;
         } else {
-          ctx.fillStyle = `rgba(161, 161, 170, ${0.06 + norm * 0.12})`; // Fond gris discret
+          ctx.fillStyle = `rgba(161, 161, 170, ${0.06 + norm * 0.12})`;
         }
 
         ctx.fillText(ch, px, py);
@@ -259,7 +246,5 @@ function initCrimsonAsciiWave() {
     requestAnimationFrame(render);
   }
 
-  if (fxEnabled) {
-    requestAnimationFrame(render);
-  }
- }
+  if (fxEnabled) requestAnimationFrame(render);
+}
