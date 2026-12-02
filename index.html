@@ -3,34 +3,34 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Noa Jodry — Portfolio BUT R&T (Parcours Cybersécurité)</title>
+  <title>Noa Jodry — Portfolio BUT R&T (Cybersécurité)</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=4">
+  <link rel="stylesheet" href="assets/css/style.css?v=6">
   <link rel="icon" type="image/png" href="assets/favicon.png">
 </head>
 <body>
 
   <nav id="mainNavbar" class="navbar navbar-expand-lg fixed-top navbar-dark">
     <div class="container">
-      <a class="navbar-brand fw-bold" href="index.html">
+      <a class="navbar-brand" href="index.html">
         <span class="brand-dot"></span> Noa Jodry
       </a>
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navCollapse">
+      <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navCollapse">
         <span class="navbar-toggler-icon"></span>
       </button>
       <div class="collapse navbar-collapse" id="navCollapse">
-        <ul class="navbar-nav ms-auto align-items-lg-center">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
           <li class="nav-item"><a class="nav-link active" href="index.html">Accueil</a></li>
           <li class="nav-item"><a class="nav-link" href="cv.html">CV</a></li>
-          <li class="nav-item"><a class="nav-link" href="competences.html">Compétences & AC</a></li>
-          <li class="nav-item"><a class="nav-link" href="projets.html">Projets & Homelab</a></li>
-          <li class="nav-item ms-lg-3 mt-2 mt-lg-0">
+          <li class="nav-item"><a class="nav-link" href="competences.html">Compétences &amp; AC</a></li>
+          <li class="nav-item"><a class="nav-link" href="projets.html">Projets &amp; Homelab</a></li>
+          <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
             <a class="btn btn-outline-light btn-sm px-3" href="https://github.com/Nowaaa7" target="_blank" rel="noopener">
               <i class="bi bi-github me-1"></i> GitHub
             </a>
           </li>
-          <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
+          <li class="nav-item ms-lg-1 mt-2 mt-lg-0">
             <a class="btn btn-primary btn-sm px-3" href="https://www.linkedin.com/in/noa-jodry-8a71953a7/" target="_blank" rel="noopener">
               <i class="bi bi-linkedin me-1"></i> LinkedIn
             </a>
@@ -40,184 +40,178 @@
     </div>
   </nav>
 
-  <section class="hero d-flex align-items-center">
+  <section class="hero">
     <div class="container">
-      <div class="row align-items-center gy-5">
 
-        <!-- Colonne gauche -->
-        <div class="col-lg-7 text-start reveal">
-          <div class="d-inline-flex align-items-center gap-2 px-3 py-1 mb-4 rounded-pill"
-               style="background: rgba(225, 29, 72, 0.12); border: 1px solid rgba(225, 29, 72, 0.35); color: #fda4af; font-size: 0.85rem; font-weight: 600;">
+      <!-- HERO CENTRÉ FAÇON APPLE -->
+      <div class="text-center mx-auto reveal" style="max-width: 780px;">
+        <div class="d-flex flex-column align-items-center gap-3 mb-4">
+          <img src="assets/img/profile.png" alt="Noa Jodry" class="hero-avatar">
+          <div class="hero-pill">
             <span class="status-pulse"></span>
-            BUT 2 R&T — Parcours Cybersécurité • IUT de Béthune
+            BUT 2 R&amp;T — Parcours Cybersécurité · IUT de Béthune
           </div>
+        </div>
 
-<pre class="ascii-banner" aria-hidden="true"> _   _    ___       _          _    ___    ____    ____   __   __
-| \ | |  / _ \     / \        | |  / _ \  |  _ \  |  _ \  \ \ / /
-|  \| | | | | |   / _ \    _  | | | | | | | | | | | |_) |  \ V / 
-| |\  | | |_| |  / ___ \  | |_| | | |_| | | |_| | |  _ &lt;    | |  
-|_| \_|  \___/  /_/   \_\  \___/   \___/  |____/  |_| \_\   |_|  </pre>
+        <h1 class="hero-title name-gradient mb-3">
+          Systèmes, Réseaux<br>
+          <span class="text-accent-gradient">&amp; Cybersécurité.</span>
+        </h1>
 
-          <h1 class="h2 fw-bold mb-3" style="line-height: 1.25;">
-            <span class="text-primary">&gt;_</span> <span class="name-gradient">Noa Jodry</span> — Systèmes, Réseaux &amp; Cybersécurité
-          </h1>
+        <p class="lead text-muted mx-auto mb-4" style="max-width: 590px; font-size: 1.06rem;">
+          Je suis <strong class="text-white">Noa Jodry</strong>. J'administre des infrastructures sécurisées, je virtualise sous Docker &amp; ESXi et j'auto-héberge mes services en Homelab.
+        </p>
 
-          <p class="lead text-muted mb-4 pe-lg-4" style="font-size: 1.05rem;">
-            Étudiant en <strong>2<sup>e</sup> année de BUT Réseaux & Télécommunications (Parcours Cybersécurité)</strong>. Passionné par l'administration sécurisée d'infrastructures, la virtualisation (Docker, ESXi), le NetDevOps et le déploiement de services auto-hébergés en Homelab.
-          </p>
+        <div class="d-flex flex-wrap justify-content-center gap-3 mb-5">
+          <a href="competences.html" class="btn btn-primary px-4 py-2">
+            Explorer mes 41 AC <i class="bi bi-arrow-right ms-1"></i>
+          </a>
+          <a href="projets.html" class="btn btn-outline-light px-4 py-2">
+            Projets &amp; Homelab
+          </a>
+          <a href="cv.html" class="btn btn-outline-light px-4 py-2">
+            Mon CV
+          </a>
+        </div>
+      </div>
 
-          <div class="d-flex flex-wrap gap-3 mb-4">
-            <a href="competences.html" class="btn btn-primary px-4 py-2">
-              <i class="bi bi-layers me-2"></i>Compétences (BUT1 & BUT2)
-            </a>
-            <a href="projets.html" class="btn btn-outline-light px-4 py-2">
-              <i class="bi bi-hdd-rack me-2"></i>Mes Projets & Homelab
-            </a>
-            <a href="cv.html" class="btn btn-outline-light px-4 py-2">
-              <i class="bi bi-file-earmark-person me-2"></i>Mon CV
-            </a>
-          </div>
-
-          <div class="terminal-window mt-4 pe-lg-3">
+      <!-- BENTO ROW : TERMINAL + APERÇU -->
+      <div class="row g-4 mt-2 reveal delay-1">
+        <div class="col-lg-7">
+          <div class="terminal-window h-100 d-flex flex-column">
             <div class="terminal-header">
               <span class="term-dot term-red"></span>
               <span class="term-dot term-yellow"></span>
               <span class="term-dot term-green"></span>
-              <span class="ms-2 text-muted small">noa@homelab-thinkpad: ~</span>
+              <span class="ms-2 text-muted small">noa@homelab-thinkpad — zsh</span>
             </div>
-            <div class="terminal-body">
-              <div><span class="text-success">noa@rt-bethune:~$</span> cat current_status.json</div>
-              <div class="text-info ps-3">
+            <div class="terminal-body my-auto">
+              <div class="mb-2"><span class="text-primary">~</span> <span class="text-muted">$</span> cat current_status.json</div>
+              <div class="ps-2">
                 {<br>
-                &nbsp;&nbsp;"formation": "BUT2 R&T — Parcours Cybersécurité",<br>
-                &nbsp;&nbsp;"posture_portfolio": "Niveau 2 : Analytique & Réflexif",<br>
-                &nbsp;&nbsp;"homelab": ["Linux Mint Server", "Docker/Portainer", "PostgreSQL/Supabase", "n8n"],<br>
-                &nbsp;&nbsp;"certifications": ["Cisco Intro to Cybersecurity", "NDG Linux", "Python Essentials 1"]<br>
+                &nbsp;&nbsp;<span class="text-primary">"formation"</span>: "BUT2 R&amp;T — Parcours Cybersécurité",<br>
+                &nbsp;&nbsp;<span class="text-primary">"posture"</span>: "Niveau 2 : Analytique &amp; Réflexif",<br>
+                &nbsp;&nbsp;<span class="text-primary">"homelab"</span>: ["Linux Server", "Docker", "PostgreSQL", "n8n"],<br>
+                &nbsp;&nbsp;<span class="text-primary">"certifications"</span>: ["Cisco Cybersecurity", "NDG Linux", "Python 1"]<br>
                 }
               </div>
             </div>
           </div>
         </div>
 
-        <!-- Colonne droite -->
-        <div class="col-lg-5 reveal delay-1">
-          <div class="profile-card hover-lift">
-            <img src="assets/img/profile.png" alt="Noa Jodry" class="profile-img mb-3">
-            <h2 class="h4 fw-bold mb-1">Noa Jodry</h2>
-            <p class="text-primary small fw-semibold mb-3">BUT 2 Réseaux & Télécommunications • Cybersécurité</p>
+        <div class="col-lg-5">
+          <div class="glass-card p-4 h-100 d-flex flex-column justify-content-between">
+            <div>
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <span class="small text-muted fw-semibold text-uppercase">Aperçu</span>
+                <div class="d-flex gap-2">
+                  <a class="social-btn" style="width:34px;height:34px;" href="https://github.com/Nowaaa7" target="_blank" rel="noopener" title="GitHub"><i class="bi bi-github"></i></a>
+                  <a class="social-btn" style="width:34px;height:34px;" href="https://www.linkedin.com/in/noa-jodry-8a71953a7/" target="_blank" rel="noopener" title="LinkedIn"><i class="bi bi-linkedin"></i></a>
+                  <a class="social-btn" style="width:34px;height:34px;" href="mailto:noajodry7@gmail.com" title="Email"><i class="bi bi-envelope"></i></a>
+                </div>
+              </div>
 
-            <div class="d-flex flex-wrap justify-content-center gap-1 mb-4">
+              <div class="row g-2 mb-4">
+                <div class="col-4">
+                  <div class="stat-glass-pill">
+                    <div class="fw-bold h4 mb-0 text-white">5</div>
+                    <div class="text-muted" style="font-size:0.72rem;">Pôles Cyber</div>
+                  </div>
+                </div>
+                <div class="col-4">
+                  <div class="stat-glass-pill">
+                    <div class="fw-bold h4 mb-0 text-primary">41</div>
+                    <div class="text-muted" style="font-size:0.72rem;">AC suivis</div>
+                  </div>
+                </div>
+                <div class="col-4">
+                  <div class="stat-glass-pill">
+                    <div class="fw-bold h4 mb-0 text-white">3</div>
+                    <div class="text-muted" style="font-size:0.72rem;">Certifs</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="d-flex flex-wrap gap-1">
               <span class="skill-tag">Cisco IOS</span>
               <span class="skill-tag">Linux CLI</span>
-              <span class="skill-tag">Windows Server / AD</span>
-              <span class="skill-tag">Docker & Portainer</span>
+              <span class="skill-tag">Active Directory</span>
+              <span class="skill-tag">Docker</span>
               <span class="skill-tag">VMware ESXi</span>
-              <span class="skill-tag">Python & n8n</span>
-              <span class="skill-tag">PostgreSQL / Supabase</span>
+              <span class="skill-tag">Python &amp; n8n</span>
+              <span class="skill-tag">PostgreSQL</span>
               <span class="skill-tag">Wireshark</span>
-              <span class="skill-tag">Asterisk VoIP</span>
-            </div>
-
-            <div class="row g-2 mb-4 text-center">
-              <div class="col-4">
-                <div class="p-2 rounded-3" style="background: rgba(255,255,255,0.03); border: 1px solid var(--border-subtle);">
-                  <div class="fw-bold text-white h5 mb-0">5</div>
-                  <div class="text-muted" style="font-size: 0.72rem;">Pôles R&T Cyber</div>
-                </div>
-              </div>
-              <div class="col-4">
-                <div class="p-2 rounded-3" style="background: rgba(255,255,255,0.03); border: 1px solid var(--border-subtle);">
-                  <div class="fw-bold text-primary h5 mb-0">BUT 1 & 2</div>
-                  <div class="text-muted" style="font-size: 0.72rem;">AC validés & en cours</div>
-                </div>
-              </div>
-              <div class="col-4">
-                <div class="p-2 rounded-3" style="background: rgba(255,255,255,0.03); border: 1px solid var(--border-subtle);">
-                  <div class="fw-bold text-info h5 mb-0">3</div>
-                  <div class="text-muted" style="font-size: 0.72rem;">Certifications</div>
-                </div>
-              </div>
-            </div>
-
-            <div class="d-flex justify-content-center gap-3">
-              <a class="social-btn" href="https://github.com/Nowaaa7" target="_blank" rel="noopener" title="GitHub">
-                <i class="bi bi-github fs-5"></i>
-              </a>
-              <a class="social-btn" href="https://www.linkedin.com/in/noa-jodry-8a71953a7/" target="_blank" rel="noopener" title="LinkedIn">
-                <i class="bi bi-linkedin fs-5"></i>
-              </a>
-              <a class="social-btn" href="mailto:noajodry7@gmail.com" title="Email">
-                <i class="bi bi-envelope-fill fs-5"></i>
-              </a>
             </div>
           </div>
         </div>
-
       </div>
 
-      <div class="ascii-divider">// === [ 0x01 :: RÉFÉRENTIEL NATIONAL BUT R&amp;T ] === //</div>
-
-      <!-- 5 Pôles R&T -->
-      <div class="pt-2 reveal delay-2">
-        <div class="d-flex flex-wrap justify-content-between align-items-end mb-4">
+      <!-- 5 PÔLES DE COMPÉTENCES -->
+      <div class="mt-5 pt-5 reveal delay-2">
+        <div class="d-flex flex-wrap justify-content-between align-items-end mb-4 gap-2">
           <div>
-            <span class="text-primary small fw-bold text-uppercase">Référentiel National BUT R&T</span>
-            <h2 class="h3 fw-bold mb-0">Mes 5 Pôles de Compétences (BUT1 ➔ BUT2)</h2>
+            <span class="text-primary small fw-semibold text-uppercase">Référentiel National BUT R&amp;T</span>
+            <h2 class="h3 fw-bold mb-0 mt-1">Mes 5 Pôles de Compétences</h2>
           </div>
-          <a href="competences.html" class="text-primary text-decoration-none small fw-semibold">
-            Voir l'analyse réflexive complète <i class="bi bi-arrow-right ms-1"></i>
+          <a href="competences.html" class="text-primary text-decoration-none small fw-medium">
+            Voir la démarche réflexive <i class="bi bi-arrow-right ms-1"></i>
           </a>
         </div>
 
         <div class="row g-4">
           <div class="col-md-6 col-lg-4">
-            <div class="glass-card p-4 h-100 hover-lift text-start">
-              <div class="d-flex justify-content-between align-items-center mb-3">
-                <div class="text-primary fs-3"><i class="bi bi-hdd-network"></i></div>
-                <span class="badge bg-dark border border-secondary text-muted">Niveaux 1 & 2</span>
+            <div class="glass-card p-4 h-100 hover-lift">
+              <div class="d-flex justify-content-between align-items-center mb-4">
+                <div class="icon-squircle"><i class="bi bi-hdd-network"></i></div>
+                <span class="badge bg-secondary rounded-pill">Niveaux 1 &amp; 2</span>
               </div>
-              <h3 class="h5 fw-bold">1. Administrer</h3>
-              <p class="text-muted small mb-0">Réseaux locaux et complexes : VLANs, STP, routage dynamique OSPF, HSRP, Active Directory, virtualisation ESXi & Docker.</p>
+              <h3 class="h5 mb-2">Administrer</h3>
+              <p class="text-muted small mb-0">VLANs, STP, routage dynamique OSPF/BGP, HSRP, Active Directory et virtualisation ESXi &amp; Docker.</p>
             </div>
           </div>
+
           <div class="col-md-6 col-lg-4">
-            <div class="glass-card p-4 h-100 hover-lift text-start">
-              <div class="d-flex justify-content-between align-items-center mb-3">
-                <div class="text-info fs-3"><i class="bi bi-broadcast-pin"></i></div>
-                <span class="badge bg-dark border border-secondary text-muted">Niveaux 1 & 2</span>
+            <div class="glass-card p-4 h-100 hover-lift">
+              <div class="d-flex justify-content-between align-items-center mb-4">
+                <div class="icon-squircle"><i class="bi bi-broadcast-pin"></i></div>
+                <span class="badge bg-secondary rounded-pill">Niveaux 1 &amp; 2</span>
               </div>
-              <h3 class="h5 fw-bold">2. Connecter</h3>
-              <p class="text-muted small mb-0">Analyse fréquentielle, modélisation LTspice, déploiement cuivre/fibre optique et téléphonie d'entreprise IPBX Asterisk (SIP/TFTP).</p>
+              <h3 class="h5 mb-2">Connecter</h3>
+              <p class="text-muted small mb-0">Analyse spectrale, fibre optique GPON, VPN IPsec/WireGuard et téléphonie IP Asterisk (SIP/TFTP).</p>
             </div>
           </div>
+
           <div class="col-md-6 col-lg-4">
-            <div class="glass-card p-4 h-100 hover-lift text-start">
-              <div class="d-flex justify-content-between align-items-center mb-3">
-                <div class="text-success fs-3"><i class="bi bi-terminal"></i></div>
-                <span class="badge bg-dark border border-secondary text-muted">Niveaux 1 & 2</span>
+            <div class="glass-card p-4 h-100 hover-lift">
+              <div class="d-flex justify-content-between align-items-center mb-4">
+                <div class="icon-squircle"><i class="bi bi-terminal"></i></div>
+                <span class="badge bg-secondary rounded-pill">Niveaux 1 &amp; 2</span>
               </div>
-              <h3 class="h5 fw-bold">3. Programmer</h3>
-              <p class="text-muted small mb-0">Administration Linux CLI, scripts Python & PowerShell, bases PostgreSQL/Supabase, workflows d'automatisation n8n et GitLab.</p>
+              <h3 class="h5 mb-2">Programmer</h3>
+              <p class="text-muted small mb-0">Scripting Python, Bash &amp; PowerShell, applications Web Flask, sockets TCP, PostgreSQL/Supabase et n8n.</p>
             </div>
           </div>
-          <div class="col-md-6 col-lg-6">
-            <div class="glass-card p-4 h-100 hover-lift text-start" style="border-color: rgba(225, 29, 72, 0.35);">
-              <div class="d-flex justify-content-between align-items-center mb-3">
-                <div class="text-primary fs-3"><i class="bi bi-shield-lock"></i></div>
-                <span class="badge" style="background: rgba(225, 29, 72, 0.16); color: #fda4af; border: 1px solid rgba(225, 29, 72, 0.35);">Spécialité BUT2 Cyber</span>
+
+          <div class="col-md-6">
+            <div class="glass-card p-4 h-100 hover-lift">
+              <div class="d-flex justify-content-between align-items-center mb-4">
+                <div class="icon-squircle"><i class="bi bi-shield-lock"></i></div>
+                <span class="badge bg-primary rounded-pill">Spécialité Cyber</span>
               </div>
-              <h3 class="h5 fw-bold">4. Sécuriser un SI</h3>
-              <p class="text-muted small mb-0">Durcissement système (Linux/Windows Server), filtrage pare-feu et ACLs, cloisonnement DMZ, VPN et application des recommandations ANSSI.</p>
+              <h3 class="h5 mb-2">Sécuriser un SI</h3>
+              <p class="text-muted small mb-0">Durcissement Linux/Windows Server, pare-feu stateful, DMZ, PKI OpenSSL et recommandations ANSSI.</p>
             </div>
           </div>
-          <div class="col-md-12 col-lg-6">
-            <div class="glass-card p-4 h-100 hover-lift text-start" style="border-color: rgba(56, 189, 248, 0.3);">
-              <div class="d-flex justify-content-between align-items-center mb-3">
-                <div class="text-info fs-3"><i class="bi bi-eye"></i></div>
-                <span class="badge" style="background: rgba(56, 189, 248, 0.15); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.35);">Spécialité BUT2 Cyber</span>
+
+          <div class="col-md-6">
+            <div class="glass-card p-4 h-100 hover-lift">
+              <div class="d-flex justify-content-between align-items-center mb-4">
+                <div class="icon-squircle"><i class="bi bi-eye"></i></div>
+                <span class="badge bg-primary rounded-pill">Spécialité Cyber</span>
               </div>
-              <h3 class="h5 fw-bold">5. Surveiller un SI</h3>
-              <p class="text-muted small mb-0">Audit de vulnérabilités (Nmap), inspection approfondie de trames (Wireshark), centralisation de journaux (Syslog) et veille automatisée CERT-FR.</p>
+              <h3 class="h5 mb-2">Surveiller un SI</h3>
+              <p class="text-muted small mb-0">Audits réseau/système (Nmap, Gobuster), analyse Wireshark, protections ClamAV et veille CERT-FR.</p>
             </div>
           </div>
         </div>
@@ -228,13 +222,13 @@
 
   <footer class="site-footer text-center">
     <div class="container">
-      <p class="mb-0 text-muted">© <span id="year"></span> Noa Jodry — Portfolio BUT R&T (Parcours Cybersécurité) | <a href="mentions_legales.html">Mentions légales & crédits</a></p>
+      <p class="mb-0 text-muted">© <span id="year"></span> Noa Jodry — Portfolio BUT R&amp;T (Cybersécurité) · <a href="mentions_legales.html">Mentions légales</a></p>
     </div>
   </footer>
 
   <button id="backToTop" title="Remonter en haut"><i class="bi bi-arrow-up"></i></button>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="assets/js/main.js?v=4"></script>
+  <script src="assets/js/main.js?v=6"></script>
 </body>
 </html>

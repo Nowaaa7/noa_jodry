@@ -3,34 +3,34 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Noa Jodry — Mes Projets & Homelab</title>
+  <title>Noa Jodry — Projets &amp; Homelab</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=4">
+  <link rel="stylesheet" href="assets/css/style.css?v=6">
   <link rel="icon" type="image/png" href="assets/favicon.png">
 </head>
 <body>
 
   <nav id="mainNavbar" class="navbar navbar-expand-lg fixed-top navbar-dark">
     <div class="container">
-      <a class="navbar-brand fw-bold" href="index.html">
+      <a class="navbar-brand" href="index.html">
         <span class="brand-dot"></span> Noa Jodry
       </a>
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navCollapse">
+      <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navCollapse">
         <span class="navbar-toggler-icon"></span>
       </button>
       <div class="collapse navbar-collapse" id="navCollapse">
-        <ul class="navbar-nav ms-auto align-items-lg-center">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
           <li class="nav-item"><a class="nav-link" href="index.html">Accueil</a></li>
           <li class="nav-item"><a class="nav-link" href="cv.html">CV</a></li>
-          <li class="nav-item"><a class="nav-link" href="competences.html">Compétences & AC</a></li>
-          <li class="nav-item"><a class="nav-link active" href="projets.html">Projets & Homelab</a></li>
-          <li class="nav-item ms-lg-3 mt-2 mt-lg-0">
+          <li class="nav-item"><a class="nav-link" href="competences.html">Compétences &amp; AC</a></li>
+          <li class="nav-item"><a class="nav-link active" href="projets.html">Projets &amp; Homelab</a></li>
+          <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
             <a class="btn btn-outline-light btn-sm px-3" href="https://github.com/Nowaaa7" target="_blank" rel="noopener">
               <i class="bi bi-github me-1"></i> GitHub
             </a>
           </li>
-          <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
+          <li class="nav-item ms-lg-1 mt-2 mt-lg-0">
             <a class="btn btn-primary btn-sm px-3" href="https://www.linkedin.com/in/noa-jodry-8a71953a7/" target="_blank" rel="noopener">
               <i class="bi bi-linkedin me-1"></i> LinkedIn
             </a>
@@ -40,187 +40,151 @@
     </div>
   </nav>
 
-  <main class="container py-5 mt-5">
-    <header class="text-center mb-5 reveal">
-      <span class="badge rounded-pill mb-2 px-3 py-2" style="background: rgba(139, 92, 246, 0.15); color: #c4b5fd; border: 1px solid rgba(139, 92, 246, 0.3);">
-        Réalisations SAÉ Académiques & Infrastructure Personnelle
-      </span>
-      <h1 class="display-5 fw-bold name-gradient">Mes Projets & Homelab</h1>
-      <p class="lead text-muted mx-auto" style="max-width: 720px;">
-        Découvrez les projets réseau, sécurité, développement et les expérimentations menées sur mon serveur personnel ThinkPad.
+  <main class="container py-5 mt-4">
+    <header class="text-center mx-auto mb-5 reveal" style="max-width: 740px;">
+      <div class="hero-pill mb-3">Réalisations SAÉ &amp; Infrastructure Personnelle</div>
+      <h1 class="display-5 fw-bold name-gradient mb-3">Projets &amp; Homelab</h1>
+      <p class="lead text-muted mb-4" style="font-size: 1.02rem;">
+        Projets réseau, sécurité, développement full-stack et expérimentations auto-hébergées sur mon serveur ThinkPad.
       </p>
 
-      <!-- Filtres de Projets -->
-      <div class="d-flex flex-wrap justify-content-center gap-2 mt-4">
-        <button class="btn btn-primary btn-sm px-3 project-filter-btn" data-filter="all">Tous les projets</button>
-        <button class="btn btn-outline-light btn-sm px-3 project-filter-btn" data-filter="homelab">Homelab & DevOps</button>
-        <button class="btn btn-outline-light btn-sm px-3 project-filter-btn" data-filter="reseau">Réseaux & VoIP</button>
-        <button class="btn btn-outline-light btn-sm px-3 project-filter-btn" data-filter="cyber">Cybersécurité</button>
-        <button class="btn btn-outline-light btn-sm px-3 project-filter-btn" data-filter="dev">Développement & Data</button>
+      <div class="segmented-control">
+        <button class="btn btn-primary project-filter-btn" data-filter="all">Tous</button>
+        <button class="btn btn-outline-light project-filter-btn" data-filter="homelab">Homelab</button>
+        <button class="btn btn-outline-light project-filter-btn" data-filter="reseau">Réseaux &amp; VoIP</button>
+        <button class="btn btn-outline-light project-filter-btn" data-filter="cyber">Cybersécurité</button>
+        <button class="btn btn-outline-light project-filter-btn" data-filter="dev">Dev &amp; Data</button>
       </div>
     </header>
 
-    <!-- Topologie Réseau Homelab en ASCII -->
-    <div class="ascii-diagram-box mb-5 reveal">
-      <div class="terminal-header">
-        <span class="term-dot term-red"></span>
-        <span class="term-dot term-yellow"></span>
-        <span class="term-dot term-green"></span>
-        <span class="ms-2 text-muted small">noa@homelab-thinkpad: ~/infra/topology.ascii</span>
-      </div>
-      <pre class="ascii-diagram">                ┌──────────────────────────┐
-                │      <span class="hl-cyan">INTERNET / WAN</span>      │
-                └────────────┬─────────────┘
-                             │ <span class="hl-warn">UDP 51820 (WireGuard) / HTTPS 443</span>
-                             ▼
-          ┌────────────────────────────────────────┐
-          │   <span class="hl-green">PARE-FEU UFW &amp; TUNNEL WIREGUARD</span>      │
-          │   SSH Ed25519 • Fail2ban actif         │
-          └──────────────────┬─────────────────────┘
-                             │
-                             ▼
-┌──────────────────────────────────────────────────────────┐
-│ <span class="hl-green">HOST : ThinkPad Server (Linux Mint Headless • 24/7)</span>      │
-├──────────────────────────────────────────────────────────┤
-│ ├── <span class="hl-cyan">[ Docker Engine + Portainer ]</span>                        │
-│ │     ├── Reverse Proxy &amp; Services Web                   │
-│ │     ├── PostgreSQL + Supabase (<span class="hl-cyber">Nos Escapades</span>)          │
-│ │     └── n8n (Veille RSS Cyber -&gt; Bot Discord)          │
-│ │                                                        │
-│ └── <span class="hl-cyan">[ Sécurité &amp; Persistance ]</span>                           │
-│       └── Cron + pg_dump quotidien • Volumes Docker      │
-└──────────────────────────────────────────────────────────┘</pre>
-    </div>
-    
     <div class="row g-4">
-      
-      <!-- Projet 1 : Homelab ThinkPad Server -->
-      <div class="col-lg-6 project-item" data-category="homelab dev cyber">
-        <div class="card p-4 h-100 hover-lift project-card" style="border-color: rgba(139, 92, 246, 0.4);">
-          <div class="d-flex justify-content-between align-items-center mb-3">
-            <span class="badge project-badge-top" style="background: rgba(139, 92, 246, 0.2); color: #c4b5fd;">Serveur Personnel • Homelab</span>
-            <span class="text-muted small"><i class="bi bi-clock-history me-1"></i>2025 — 2026</span>
-          </div>
-          <h2 class="h4 fw-bold text-white mb-2">Serveur Homelab Linux Mint & Conteneurisation Docker</h2>
-          <p class="text-muted small mb-3">
-            Reconditionnement d'un ordinateur portable ThinkPad en serveur local headless sécurisé. Hébergement de microservices isolés avec Docker, gestion graphique via Portainer et reverse proxy pour la gestion des accès locaux.
-          </p>
-          <div class="mb-3">
-            <span class="skill-tag">Linux Mint Server</span>
-            <span class="skill-tag">Docker Compose</span>
-            <span class="skill-tag">Portainer</span>
-            <span class="skill-tag">SSH & UFW</span>
-            <span class="skill-tag">PostgreSQL</span>
-          </div>
-          <div class="p-3 rounded-3 mt-auto" style="background: rgba(255, 255, 255, 0.025); border: 1px solid var(--border-glass);">
-            <div class="small fw-semibold text-primary mb-1"><i class="bi bi-check-circle me-1"></i> Compétences mobilisées :</div>
-            <p class="small text-muted mb-0">Durcissement SSH, isolation de conteneurs, gestion des volumes persistants et monitoring matériel.</p>
+
+      <!-- Carte Vedette : Homelab ThinkPad -->
+      <div class="col-12 project-item reveal" data-category="homelab dev cyber">
+        <div class="card p-4 p-md-5 hover-lift project-card">
+          <div class="row g-4 align-items-center">
+            <div class="col-lg-7">
+              <div class="d-flex align-items-center gap-2 mb-3">
+                <span class="badge bg-primary project-badge-top">Infrastructure Personnelle</span>
+                <span class="text-muted small">2025 — 2026</span>
+              </div>
+              <h2 class="h3 fw-bold mb-2">Serveur Homelab Linux &amp; Conteneurisation Docker</h2>
+              <p class="text-muted mb-3">
+                Reconditionnement d'un Lenovo ThinkPad en serveur headless 24/7 sécurisé (SSH Ed25519, UFW, Fail2ban). Hébergement de microservices isolés via Docker Compose, supervision Portainer et sauvegardes automatisées.
+              </p>
+              <div class="d-flex flex-wrap gap-1">
+                <span class="skill-tag">Linux Mint Server</span>
+                <span class="skill-tag">Docker Compose</span>
+                <span class="skill-tag">Portainer</span>
+                <span class="skill-tag">SSH &amp; UFW</span>
+                <span class="skill-tag">PostgreSQL</span>
+              </div>
+            </div>
+            <div class="col-lg-5">
+              <details class="topology-details">
+                <summary>
+                  <span><i class="bi bi-diagram-3 me-2"></i>Voir la topologie ASCII du Homelab</span>
+                  <i class="bi bi-chevron-down"></i>
+                </summary>
+<pre class="ascii-diagram">[ WAN ] --(WireGuard / HTTPS)--&gt; [ UFW + Fail2ban ]
+                                        │
+                  ┌─────────────────────┴─────────────────────┐
+                  │   ThinkPad Server (Linux Headless 24/7)   │
+                  │   ├── Docker / Portainer                  │
+                  │   ├── PostgreSQL + Supabase (Escapades)   │
+                  │   └── n8n (Veille Cyber -&gt; Discord)       │
+                  └───────────────────────────────────────────┘</pre>
+              </details>
+            </div>
           </div>
         </div>
       </div>
 
       <!-- Projet 2 : Nos Escapades -->
-      <div class="col-lg-6 project-item" data-category="dev homelab">
-        <div class="card p-4 h-100 hover-lift project-card" style="border-color: rgba(6, 182, 212, 0.4);">
+      <div class="col-lg-4 project-item reveal" data-category="dev homelab">
+        <div class="card p-4 h-100 hover-lift project-card">
           <div class="d-flex justify-content-between align-items-center mb-3">
-            <span class="badge project-badge-top" style="background: rgba(6, 182, 212, 0.2); color: #7dd3fc;">Application Web Full-Stack</span>
-            <span class="text-muted small"><i class="bi bi-database me-1"></i>Supabase & Local</span>
+            <div class="icon-squircle"><i class="bi bi-map"></i></div>
+            <span class="badge bg-secondary rounded-pill">Full-Stack</span>
           </div>
-          <h2 class="h4 fw-bold text-white mb-2">Application Web "Nos Escapades"</h2>
-          <p class="text-muted small mb-3">
-            Développement d'une application web complète pour consigner et cartographier des souvenirs de voyages. Conçue avec une interface responsive moderne connectée à une base de données PostgreSQL gérée via Supabase hébergée localement.
+          <h2 class="h5 fw-bold mb-2">Application « Nos Escapades »</h2>
+          <p class="text-muted small mb-4">
+            Carnet de voyages interactif et responsive connecté à une base PostgreSQL / Supabase auto-hébergée sur mon serveur local.
           </p>
-          <div class="mb-3">
-            <span class="skill-tag">HTML5 / CSS3</span>
-            <span class="skill-tag">JavaScript ES6</span>
+          <div class="mt-auto d-flex flex-wrap gap-1">
+            <span class="skill-tag">HTML / CSS / JS</span>
             <span class="skill-tag">PostgreSQL</span>
-            <span class="skill-tag">Supabase API</span>
-            <span class="skill-tag">Self-Hosted</span>
-          </div>
-          <div class="p-3 rounded-3 mt-auto" style="background: rgba(255, 255, 255, 0.025); border: 1px solid var(--border-glass);">
-            <div class="small fw-semibold text-info mb-1"><i class="bi bi-check-circle me-1"></i> Compétences mobilisées :</div>
-            <p class="small text-muted mb-0">Requêtes SQL relationnelles, authentification, modélisation de tables et requêtes asynchrones en JS.</p>
+            <span class="skill-tag">Supabase</span>
           </div>
         </div>
       </div>
 
-      <!-- Projet 3 : Veille Automatisée n8n & Discord Bot -->
-      <div class="col-lg-6 project-item" data-category="homelab dev cyber">
-        <div class="card p-4 h-100 hover-lift project-card" style="border-color: rgba(245, 158, 11, 0.4);">
+      <!-- Projet 3 : Veille n8n -->
+      <div class="col-lg-4 project-item reveal delay-1" data-category="homelab dev cyber">
+        <div class="card p-4 h-100 hover-lift project-card">
           <div class="d-flex justify-content-between align-items-center mb-3">
-            <span class="badge project-badge-top" style="background: rgba(245, 158, 11, 0.2); color: #fde68a;">Automatisation & Veille</span>
-            <span class="text-muted small"><i class="bi bi-robot me-1"></i>NetDevOps</span>
+            <div class="icon-squircle"><i class="bi bi-robot"></i></div>
+            <span class="badge bg-primary rounded-pill">NetDevOps</span>
           </div>
-          <h2 class="h4 fw-bold text-white mb-2">Pipeline de Veille Cybersécurité avec n8n</h2>
-          <p class="text-muted small mb-3">
-            Automatisation d'un flux de curation d'alertes CERT-FR et vulnérabilités CVE critiques via des webhooks <strong>n8n</strong>, résumé synthétique par API IA et diffusion programmée dans un canal Discord dédié.
+          <h2 class="h5 fw-bold mb-2">Pipeline de Veille Cyber n8n</h2>
+          <p class="text-muted small mb-4">
+            Curation automatisée d'alertes CERT-FR et CVE critiques via webhooks n8n et diffusion structurée sur Discord.
           </p>
-          <div class="mb-3">
-            <span class="skill-tag">n8n Self-Hosted</span>
-            <span class="skill-tag">Webhooks & API REST</span>
-            <span class="skill-tag">Flux RSS Cyber</span>
-            <span class="skill-tag">Discord Bot API</span>
-          </div>
-          <div class="p-3 rounded-3 mt-auto" style="background: rgba(255, 255, 255, 0.025); border: 1px solid var(--border-glass);">
-            <div class="small fw-semibold text-warning mb-1"><i class="bi bi-check-circle me-1"></i> Compétences mobilisées :</div>
-            <p class="small text-muted mb-0">Gestion des flux JSON, transformation de données sans code/low-code et veille technologique active.</p>
+          <div class="mt-auto d-flex flex-wrap gap-1">
+            <span class="skill-tag">n8n</span>
+            <span class="skill-tag">API REST</span>
+            <span class="skill-tag">Flux RSS</span>
+            <span class="skill-tag">Discord Bot</span>
           </div>
         </div>
       </div>
 
-      <!-- Projet 4 : Téléphonie IP Asterisk -->
-      <div class="col-lg-6 project-item" data-category="reseau">
-        <div class="card p-4 h-100 hover-lift project-card" style="border-color: rgba(16, 185, 129, 0.4);">
+      <!-- Projet 4 : IPBX Asterisk -->
+      <div class="col-lg-4 project-item reveal delay-2" data-category="reseau">
+        <div class="card p-4 h-100 hover-lift project-card">
           <div class="d-flex justify-content-between align-items-center mb-3">
-            <span class="badge project-badge-top" style="background: rgba(16, 185, 129, 0.2); color: #a7f3d0;">SAÉ Réseau & Télécoms</span>
-            <span class="text-muted small"><i class="bi bi-telephone-inbound me-1"></i>R2.04</span>
+            <div class="icon-squircle"><i class="bi bi-telephone"></i></div>
+            <span class="badge bg-secondary rounded-pill">R2.04 VoIP</span>
           </div>
-          <h2 class="h4 fw-bold text-white mb-2">Déploiement d'un IPBX d'Entreprise Asterisk</h2>
-          <p class="text-muted small mb-3">
-            Installation d'un serveur VoIP sous Linux Alpine. Configuration du Dialplan pour les appels internes, messagerie vocale et provisionnement automatique de postes Cisco via serveur TFTP et fichiers XML.
+          <h2 class="h5 fw-bold mb-2">IPBX d'Entreprise Asterisk</h2>
+          <p class="text-muted small mb-4">
+            Serveur VoIP sous Linux Alpine, configuration du Dialplan SIP/RTP et auto-provisioning TFTP de postes Cisco en XML.
           </p>
-          <div class="mb-3">
-            <span class="skill-tag">Asterisk IPBX</span>
-            <span class="skill-tag">Protocole SIP (UDP 5060)</span>
-            <span class="skill-tag">TFTP Provisioning</span>
+          <div class="mt-auto d-flex flex-wrap gap-1">
+            <span class="skill-tag">Asterisk</span>
+            <span class="skill-tag">SIP / TFTP</span>
             <span class="skill-tag">Linux Alpine</span>
           </div>
-          <div class="p-3 rounded-3 mt-auto" style="background: rgba(255, 255, 255, 0.025); border: 1px solid var(--border-glass);">
-            <div class="small fw-semibold text-success mb-1"><i class="bi bi-check-circle me-1"></i> Compétences mobilisées :</div>
-            <p class="small text-muted mb-0">Interopérabilité SIP, architecture Dialplan et auto-provisioning matériel en volume.</p>
-          </div>
         </div>
       </div>
 
-      <!-- Projet 5 : Livrables Académiques & Scripts Python -->
-      <div class="col-lg-12 project-item" data-category="reseau dev">
-        <div class="card p-4 hover-lift project-card" style="border-color: rgba(139, 92, 246, 0.35);">
-          <div class="d-flex justify-content-between align-items-center mb-3">
-            <span class="badge project-badge-top" style="background: rgba(139, 92, 246, 0.2); color: #c4b5fd;">Dossiers Techniques & Code</span>
-            <span class="text-muted small"><i class="bi bi-file-earmark-pdf me-1"></i>BUT 1 & BUT 2 R&T</span>
+      <!-- Dossiers Techniques & Scripts Python -->
+      <div class="col-12 project-item reveal" data-category="reseau dev">
+        <div class="card p-4 hover-lift project-card">
+          <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+            <div>
+              <span class="text-primary small fw-semibold text-uppercase">Livrables Académiques</span>
+              <h2 class="h5 fw-bold mb-0 mt-1">Comptes-Rendus Techniques &amp; Scripts Python (SAÉ 1.05)</h2>
+            </div>
           </div>
-          <h2 class="h4 fw-bold text-white mb-2">Comptes-Rendus Techniques & Scripts d'Analyse Python</h2>
-          <p class="text-muted small mb-3">
-            Sélection de livrables techniques rédigés en TP/SAÉ (architecture réseau, électronique des transmissions, services réseaux) ainsi que les modules Python développés pour le traitement de données Open Data (SAÉ 1.05).
-          </p>
           <div class="d-flex flex-wrap gap-2 mt-2">
-            <a href="assets/Compte-Rendu%20TP1%20R203.pdf" target="_blank" class="btn btn-outline-light btn-sm">
-              <i class="bi bi-file-earmark-pdf text-danger me-1"></i> TP1 R203 — Services Réseaux
+            <a href="assets/Compte-Rendu%20TP1%20R203.pdf" target="_blank" class="btn btn-outline-light btn-sm px-3">
+              <i class="bi bi-file-earmark-pdf me-1"></i> TP1 R203 — Services Réseaux
             </a>
-            <a href="assets/R101_TP6_Jodry_Noa.pdf" target="_blank" class="btn btn-outline-light btn-sm">
-              <i class="bi bi-file-earmark-pdf text-danger me-1"></i> TP6 R101 — Initiation Réseaux
+            <a href="assets/R101_TP6_Jodry_Noa.pdf" target="_blank" class="btn btn-outline-light btn-sm px-3">
+              <i class="bi bi-file-earmark-pdf me-1"></i> TP6 R101 — Initiation Réseaux
             </a>
-            <a href="assets/TP3-R104-2025_v3.pdf" target="_blank" class="btn btn-outline-light btn-sm">
-              <i class="bi bi-file-earmark-pdf text-danger me-1"></i> TP3 R104 — Systèmes Électroniques
+            <a href="assets/TP3-R104-2025_v3.pdf" target="_blank" class="btn btn-outline-light btn-sm px-3">
+              <i class="bi bi-file-earmark-pdf me-1"></i> TP3 R104 — Électronique
             </a>
-            <a href="assets/TP4-R104-2025_v4.pdf" target="_blank" class="btn btn-outline-light btn-sm">
-              <i class="bi bi-file-earmark-pdf text-danger me-1"></i> TP4 R104 — Systèmes Électroniques
+            <a href="assets/TP4-R104-2025_v4.pdf" target="_blank" class="btn btn-outline-light btn-sm px-3">
+              <i class="bi bi-file-earmark-pdf me-1"></i> TP4 R104 — Électronique
             </a>
-            <a href="assets/main.py" target="_blank" class="btn btn-outline-light btn-sm">
-              <i class="bi bi-filetype-py text-info me-1"></i> main.py (SAÉ 1.05)
+            <a href="assets/main.py" target="_blank" class="btn btn-outline-light btn-sm px-3">
+              <i class="bi bi-filetype-py me-1"></i> main.py
             </a>
-            <a href="assets/make_chart.py" target="_blank" class="btn btn-outline-light btn-sm">
-              <i class="bi bi-filetype-py text-info me-1"></i> make_chart.py (SAÉ 1.05)
+            <a href="assets/make_chart.py" target="_blank" class="btn btn-outline-light btn-sm px-3">
+              <i class="bi bi-filetype-py me-1"></i> make_chart.py
             </a>
           </div>
         </div>
@@ -231,13 +195,13 @@
 
   <footer class="site-footer text-center mt-5">
     <div class="container">
-      <p class="mb-0 text-muted">© <span id="year"></span> Noa Jodry — Portfolio BUT R&T (Parcours Cybersécurité) | <a href="mentions_legales.html">Mentions légales & crédits</a></p>
+      <p class="mb-0 text-muted">© <span id="year"></span> Noa Jodry — Portfolio BUT R&amp;T (Cybersécurité) · <a href="mentions_legales.html">Mentions légales</a></p>
     </div>
   </footer>
 
   <button id="backToTop" title="Remonter en haut"><i class="bi bi-arrow-up"></i></button>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="assets/js/main.js?v=4"></script>
+  <script src="assets/js/main.js?v=6"></script>
 </body>
 </html>
