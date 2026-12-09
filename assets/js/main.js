@@ -7,22 +7,14 @@ document.addEventListener("DOMContentLoaded", () => {
   const yearSpan = document.getElementById("year");
   if (yearSpan) yearSpan.textContent = new Date().getFullYear();
 
-  initThemeToggle();
-
-  const navbar = document.getElementById("mainNavbar");
-  const backToTop = document.getElementById("backToTop");
-  window.addEventListener("scroll", () => {
-    navbar?.classList.toggle("scrolled", window.scrollY > 24);
-    if (backToTop) backToTop.style.display = window.scrollY > 300 ? "inline-flex" : "none";
-  });
-  backToTop?.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
-
+  // Animations .reveal
   const revealObserver = new IntersectionObserver(
     (entries) => entries.forEach((e) => { if (e.isIntersecting) e.target.classList.add("active"); }),
-    { threshold: 0.08 }
+    { threshold: 0.05 }
   );
   document.querySelectorAll(".reveal").forEach((el) => revealObserver.observe(el));
 
+  // Switcher BUT1 / BUT2 (competences.html)
   const btnBut1 = document.getElementById("btnLevelBut1");
   const btnBut2 = document.getElementById("btnLevelBut2");
   const sectionBut1 = document.getElementById("sectionLevelBut1");
@@ -40,6 +32,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+  // Recherche AC
   const searchInput = document.getElementById("acSearchInput");
   if (searchInput) {
     searchInput.addEventListener("input", (e) => {
@@ -50,6 +43,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+  // Filtres projets
   const filterBtns = document.querySelectorAll(".project-filter-btn");
   const projectItems = document.querySelectorAll(".project-item");
   filterBtns.forEach((btn) => {
@@ -63,11 +57,12 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
+  // Placeholder traces BUT 2 manquantes
   document.querySelectorAll("#sectionLevelBut2 .zoomable-image").forEach((img) => {
     const replace = () => {
       const box = document.createElement("div");
       box.className = "p-3 text-muted small d-flex align-items-center justify-content-center gap-2";
-      box.style.cssText = "background: var(--bg-surface-soft); border: 1px dashed var(--border-strong); border-radius: 14px; min-height: 90px;";
+      box.style.cssText = "background: var(--surface-bg); border: 1px dashed var(--border-strong); border-radius: 12px; min-height: 84px;";
       box.innerHTML = '<i class="bi bi-hourglass-split text-primary"></i> <span>Capture technique BUT 2 en cours d’intégration</span>';
       img.replaceWith(box);
     };
@@ -75,6 +70,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (img.complete && img.naturalWidth === 0) replace();
   });
 
+  // Lightbox
   const lightbox = document.getElementById("lightbox");
   const lightboxImg = document.getElementById("lightbox-img");
   const lightboxClose = document.getElementById("lightbox-close");
@@ -92,58 +88,29 @@ document.addEventListener("DOMContentLoaded", () => {
     document.addEventListener("keydown", (e) => { if (e.key === "Escape" && lightbox.classList.contains("active")) close(); });
   }
 
+  // Bulles Liquid Glass sur la navigation & onglets
   initLiquidGlassTracks();
 
-  if (document.getElementById("hero3dCanvas") && typeof THREE !== "undefined") {
-    initHero3DModel();
-  }
-
-  if (document.getElementById("plaitLandscapeCanvas")) {
-    initPlaitLandscape();
-  }
+  // Barre flottante floutée + Paysage 3D Oil Painting (charge Three.js automatiquement si absent)
+  initFloatingStudioBar();
+  ensureThreeAndInitPainting();
 });
 
-function initThemeToggle() {
-  const navCollapse = document.getElementById("navCollapse");
-  if (!navCollapse || document.getElementById("themeToggleBtn")) return;
-
-  const btn = document.createElement("button");
-  btn.id = "themeToggleBtn";
-  btn.type = "button";
-  btn.title = "Basculer mode clair / sombre";
-  btn.setAttribute("aria-label", "Basculer mode clair / sombre");
-
-  const updateIcon = () => {
-    const isDark = document.documentElement.getAttribute("data-theme") === "dark";
-    btn.innerHTML = isDark ? '<i class="bi bi-sun-fill"></i>' : '<i class="bi bi-moon-stars-fill"></i>';
-  };
-  updateIcon();
-
-  btn.addEventListener("click", () => {
-    const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
-    document.documentElement.setAttribute("data-theme", next);
-    localStorage.setItem("portfolioTheme", next);
-    updateIcon();
-    window.dispatchEvent(new CustomEvent("themechange", { detail: { theme: next } }));
-  });
-
-  const actionGroup = navCollapse.querySelector(".d-flex") || navCollapse.querySelector(".navbar-nav");
-  if (actionGroup) {
-    if (actionGroup.tagName === "UL") {
-      const li = document.createElement("li");
-      li.className = "nav-item ms-lg-2 mt-2 mt-lg-0";
-      li.appendChild(btn);
-      actionGroup.appendChild(li);
-    } else {
-      actionGroup.prepend(btn);
-    }
+function ensureThreeAndInitPainting() {
+  if (typeof window.THREE !== "undefined") {
+    initSplatOilLandscape();
+    return;
   }
+  const script = document.createElement("script");
+  script.src = "https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js";
+  script.onload = () => initSplatOilLandscape();
+  document.head.appendChild(script);
 }
 
+/* ================= BULLES LIQUID GLASS ================= */
 function initLiquidGlassTracks() {
   const configs = [
     { container: "#navCollapse .navbar-nav", items: ".nav-link", activeSel: ".nav-link.active" },
-    { container: ".liquid-dock", items: ".btn", activeSel: ".btn.is-active" },
     { container: ".segmented-control", items: ".project-filter-btn", activeSel: ".active-filter, .btn-primary" },
     { container: ".level-switcher", items: ".level-btn", activeSel: ".active-but1, .active-but2" },
     { container: "#but2Tabs", items: ".nav-link", activeSel: ".nav-link.active" },
@@ -163,184 +130,398 @@ function initLiquidGlassTracks() {
       bubble.setAttribute("aria-hidden", "true");
       track.prepend(bubble);
 
-      let lastX = null;
-      let timer = null;
-
-      const moveTo = (target, stretch = true) => {
+      const moveTo = (target) => {
         if (!target || target.offsetWidth === 0) return;
         const tr = track.getBoundingClientRect();
         const r = target.getBoundingClientRect();
-        const x = r.left - tr.left;
-        const y = r.top - tr.top;
-        const moved = lastX !== null && Math.abs(x - lastX) > 6;
-        lastX = x;
-
         bubble.style.opacity = "1";
         bubble.style.width = `${r.width}px`;
         bubble.style.height = `${r.height}px`;
-
-        if (stretch && moved) {
-          bubble.style.transform = `translate3d(${x}px, ${y}px, 0) scaleX(1.06) scaleY(0.93)`;
-          clearTimeout(timer);
-          timer = setTimeout(() => {
-            bubble.style.transform = `translate3d(${x}px, ${y}px, 0) scaleX(1) scaleY(1)`;
-          }, 140);
-        } else {
-          bubble.style.transform = `translate3d(${x}px, ${y}px, 0) scaleX(1) scaleY(1)`;
-        }
+        bubble.style.transform = `translate3d(${r.left - tr.left}px, ${r.top - tr.top}px, 0)`;
       };
 
       const getActive = () => track.querySelector(activeSel) || targets[0];
-      requestAnimationFrame(() => moveTo(getActive(), false));
+      requestAnimationFrame(() => moveTo(getActive()));
 
       targets.forEach((btn) => {
-        btn.addEventListener("mouseenter", () => moveTo(btn, true));
-        btn.addEventListener("focus", () => moveTo(btn, true));
-        btn.addEventListener("click", () => setTimeout(() => moveTo(btn, true), 20));
+        btn.addEventListener("mouseenter", () => moveTo(btn));
+        btn.addEventListener("focus", () => moveTo(btn));
+        btn.addEventListener("click", () => setTimeout(() => moveTo(btn), 20));
       });
-      track.addEventListener("mouseleave", () => moveTo(getActive(), true));
-      window.addEventListener("resize", () => moveTo(getActive(), false));
+      track.addEventListener("mouseleave", () => moveTo(getActive()));
+      window.addEventListener("resize", () => moveTo(getActive()));
     });
   });
 }
 
-function initHero3DModel() {
-  const canvas = document.getElementById("hero3dCanvas");
-  const container = canvas.parentElement;
+/* ================= FLOATING BLURRED BAR (SPLAT-PAINT) ================= */
+function initFloatingStudioBar() {
+  if (document.querySelector(".splat-floating-bar")) return;
 
-  const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(36, container.clientWidth / container.clientHeight, 0.1, 100);
-  camera.position.set(0, 2.3, 7.6);
-  camera.lookAt(0, 0.25, 0);
+  const bar = document.createElement("div");
+  bar.className = "splat-floating-bar";
+  bar.innerHTML = `
+    <button type="button" id="splatThemeBtn" class="splat-bar-btn" title="Mode clair / sombre"></button>
+    <span class="splat-bar-sep"></span>
+    <button type="button" id="splatExploreBtn" class="splat-bar-btn" title="Masquer l'interface et explorer la toile 3D">
+      <i class="bi bi-arrows-move"></i><span>Vue 3D</span>
+    </button>
+    <span class="splat-bar-sep"></span>
+    <button type="button" id="splatPlyBtn" class="splat-bar-btn" title="Charger un fichier .ply en touches d'huile 3D">
+      <i class="bi bi-palette2"></i><span>.ply</span>
+    </button>
+    <input type="file" id="splatPlyInput" accept=".ply" style="display:none;">
+  `;
+  document.body.appendChild(bar);
 
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-  renderer.setSize(container.clientWidth, container.clientHeight);
-  renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  const themeBtn = document.getElementById("splatThemeBtn");
+  const exploreBtn = document.getElementById("splatExploreBtn");
+  const plyBtn = document.getElementById("splatPlyBtn");
+  const plyInput = document.getElementById("splatPlyInput");
 
-  const ambientLight = new THREE.AmbientLight(0xfff8ee, 0.75);
-  scene.add(ambientLight);
-
-  const dirLight = new THREE.DirectionalLight(0xfff1d6, 1.25);
-  dirLight.position.set(4.5, 7.5, 4.5);
-  dirLight.castShadow = true;
-  dirLight.shadow.mapSize.width = 1024;
-  dirLight.shadow.mapSize.height = 1024;
-  dirLight.shadow.camera.near = 1;
-  dirLight.shadow.camera.far = 22;
-  dirLight.shadow.camera.left = -4.5;
-  dirLight.shadow.camera.right = 4.5;
-  dirLight.shadow.camera.top = 4.5;
-  dirLight.shadow.camera.bottom = -4.5;
-  dirLight.shadow.radius = 4;
-  scene.add(dirLight);
-
-  const rimLight = new THREE.DirectionalLight(0x64d2ff, 0.4);
-  rimLight.position.set(-5, 3, -4);
-  scene.add(rimLight);
-
-  const shadowMat = new THREE.ShadowMaterial({ opacity: 0.22 });
-  const ground = new THREE.Mesh(new THREE.PlaneGeometry(16, 16), shadowMat);
-  ground.rotation.x = -Math.PI / 2;
-  ground.position.y = -1.65;
-  ground.receiveShadow = true;
-  scene.add(ground);
-
-  const sculpture = new THREE.Group();
-  scene.add(sculpture);
-
-  const bodyMat = new THREE.MeshStandardMaterial({ color: 0x243b2e, roughness: 0.35, metalness: 0.2 });
-  const plateMat = new THREE.MeshStandardMaterial({ color: 0xeae5d9, roughness: 0.45, metalness: 0.1 });
-  const coreMat = new THREE.MeshStandardMaterial({ color: 0xd96b38, roughness: 0.22, metalness: 0.35, flatShading: true });
-  const ringMat = new THREE.MeshStandardMaterial({ color: 0x2c5c43, roughness: 0.3, metalness: 0.5 });
-  const ledMat = new THREE.MeshStandardMaterial({ color: 0x4ade80, emissive: 0x22c55e, emissiveIntensity: 0.9 });
-
-  for (let i = 0; i < 3; i++) {
-    const blade = new THREE.Mesh(new THREE.BoxGeometry(2.15, 0.34, 1.55), i === 1 ? plateMat : bodyMat);
-    blade.position.y = -0.85 + i * 0.44;
-    blade.castShadow = true;
-    blade.receiveShadow = true;
-    sculpture.add(blade);
-
-    const led = new THREE.Mesh(new THREE.SphereGeometry(0.055, 16, 16), ledMat);
-    led.position.set(0.82, -0.85 + i * 0.44, 0.79);
-    sculpture.add(led);
-  }
-
-  const core = new THREE.Mesh(new THREE.IcosahedronGeometry(0.72, 0), coreMat);
-  core.position.y = 1.05;
-  core.castShadow = true;
-  core.receiveShadow = true;
-  sculpture.add(core);
-
-  const orbitGroup = new THREE.Group();
-  orbitGroup.position.y = 1.05;
-  sculpture.add(orbitGroup);
-
-  const ring = new THREE.Mesh(new THREE.TorusGeometry(1.38, 0.032, 16, 80), ringMat);
-  ring.rotation.x = Math.PI / 2.6;
-  ring.castShadow = true;
-  orbitGroup.add(ring);
-
-  const sat1 = new THREE.Mesh(new THREE.SphereGeometry(0.13, 20, 20), plateMat);
-  sat1.position.set(1.38, 0, 0);
-  sat1.castShadow = true;
-  const sat2 = new THREE.Mesh(new THREE.SphereGeometry(0.1, 20, 20), ledMat);
-  sat2.position.set(-1.38, 0, 0);
-  sat2.castShadow = true;
-  ring.add(sat1, sat2);
-
-  const apply3DTheme = () => {
+  const updateThemeBtn = () => {
     const isDark = document.documentElement.getAttribute("data-theme") === "dark";
-    if (isDark) {
-      ambientLight.color.setHex(0xcfe8dc);
-      ambientLight.intensity = 0.65;
-      dirLight.color.setHex(0xffd7a8);
-      dirLight.intensity = 1.15;
-      rimLight.color.setHex(0x4ade80);
-      rimLight.intensity = 0.65;
-      shadowMat.opacity = 0.48;
-      bodyMat.color.setHex(0x1f2d26);
-      plateMat.color.setHex(0x2f4339);
-      coreMat.color.setHex(0xf59e0b);
-      ringMat.color.setHex(0x4ade80);
-    } else {
-      ambientLight.color.setHex(0xfff8ee);
-      ambientLight.intensity = 0.8;
-      dirLight.color.setHex(0xfff1d6);
-      dirLight.intensity = 1.3;
-      rimLight.color.setHex(0x93c5fd);
-      rimLight.intensity = 0.35;
-      shadowMat.opacity = 0.2;
-      bodyMat.color.setHex(0x1f4d36);
-      plateMat.color.setHex(0xf1ece1);
-      coreMat.color.setHex(0xd96b38);
-      ringMat.color.setHex(0x2e6649);
-    }
+    themeBtn.innerHTML = isDark
+      ? '<i class="bi bi-sun-fill"></i><span>Clair</span>'
+      : '<i class="bi bi-moon-stars-fill"></i><span>Sombre</span>';
   };
+  updateThemeBtn();
 
-  apply3DTheme();
-  window.addEventListener("themechange", apply3DTheme);
-
-  let targetRotY = -0.35;
-  let targetRotX = 0.12;
-  let lightTargetX = 4.5;
-  let isDragging = false;
-  let prevX = 0;
-  let prevY = 0;
-
-  window.addEventListener("mousemove", (e) => {
-    const nx = (e.clientX / window.innerWidth) * 2 - 1;
-    const ny = (e.clientY / window.innerHeight) * 2 - 1;
-    if (!isDragging) {
-      targetRotY = nx * 0.55;
-      targetRotX = ny * 0.22;
-    }
-    lightTargetX = 3.5 + nx * 3.8;
+  themeBtn.addEventListener("click", () => {
+    const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", next);
+    localStorage.setItem("portfolioTheme", next);
+    updateThemeBtn();
+    window.dispatchEvent(new CustomEvent("themechange", { detail: { theme: next } }));
   });
 
-  container.addEventListener("pointerdown", (e) => {
+  exploreBtn.addEventListener("click", () => {
+    const active = document.body.classList.toggle("canvas-explore");
+    exploreBtn.classList.toggle("active", active);
+    exploreBtn.innerHTML = active
+      ? '<i class="bi bi-eye"></i><span>Afficher le texte</span>'
+      : '<i class="bi bi-arrows-move"></i><span>Vue 3D</span>';
+  });
+
+  plyBtn.addEventListener("click", () => plyInput.click());
+  plyInput.addEventListener("change", (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    window.dispatchEvent(new CustomEvent("loadplyfile", { detail: { file } }));
+  });
+}
+
+/* ================= PAYSAGE 3D EN TOUCHES D'HUILE (SPLAT-PAINT) ================= */
+function initSplatOilLandscape() {
+  if (document.getElementById("splatPaintCanvas")) return;
+
+  const canvas = document.createElement("canvas");
+  canvas.id = "splatPaintCanvas";
+  document.body.prepend(canvas);
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(50, window.innerWidth / window.innerHeight, 0.1, 140);
+  camera.position.set(0, 3.6, 13.5);
+
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false, powerPreference: "high-performance" });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setSize(window.innerWidth, window.innerHeight);
+
+  // Texture procédurale de coup de pinceau à l'huile (poils + bords irréguliers)
+  function createBrushTexture() {
+    const c = document.createElement("canvas");
+    c.width = 128;
+    c.height = 64;
+    const ctx = c.getContext("2d");
+
+    ctx.clearRect(0, 0, 128, 64);
+    for (let i = 0; i < 24; i++) {
+      const y = 10 + (i / 24) * 44;
+      const xStart = 8 + Math.random() * 14;
+      const xEnd = 106 + Math.random() * 16;
+      const thick = 2 + Math.random() * 3.8;
+      const alpha = 0.55 + Math.random() * 0.45;
+      ctx.strokeStyle = `rgba(255, 255, 255, ${alpha})`;
+      ctx.lineWidth = thick;
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      ctx.moveTo(xStart, y + (Math.random() - 0.5) * 3);
+      ctx.quadraticCurveTo(64, y + (Math.random() - 0.5) * 6, xEnd, y + (Math.random() - 0.5) * 3);
+      ctx.stroke();
+    }
+
+    const tex = new THREE.CanvasTexture(c);
+    tex.needsUpdate = true;
+    return tex;
+  }
+
+  const brushTexture = createBrushTexture();
+  const strokeGeo = new THREE.PlaneGeometry(1, 0.46);
+  const strokeMat = new THREE.MeshBasicMaterial({
+    map: brushTexture,
+    color: 0xffffff,
+    alphaTest: 0.22,
+    side: THREE.DoubleSide
+  });
+
+  // Fonction d'altitude pour la vallée 3D
+  function terrainHeight(x, z) {
+    const riverCenter = Math.sin(z * 0.14) * 4.2;
+    const distRiver = Math.abs(x - riverCenter);
+    const valley = Math.min(1, distRiver / 7.5);
+    const hills =
+      Math.sin(x * 0.14 + z * 0.08) * 1.9 +
+      Math.cos(z * 0.12 - x * 0.07) * 1.6 +
+      Math.sin(x * 0.32 - z * 0.24) * 0.55;
+    const mountainBack = z < -14 ? Math.pow((-14 - z) * 0.09, 1.7) * 3.8 : 0;
+    return hills * valley + mountainBack - 1.4;
+  }
+
+  // Génération des touches de peinture 3D (terrain, rivière, arbres, ciel/nuages)
+  const strokes = [];
+  let customPlyMode = false;
+  let instancedMesh = null;
+
+  function buildProceduralLandscape() {
+    strokes.length = 0;
+
+    // 1. Collines & vallée (2500 touches)
+    for (let i = 0; i < 2500; i++) {
+      const x = (Math.random() - 0.5) * 58;
+      const z = 8 - Math.random() * 54;
+      const y = terrainHeight(x, z);
+      const riverCenter = Math.sin(z * 0.14) * 4.2;
+      const isRiver = Math.abs(x - riverCenter) < 2.25 && z > -24;
+
+      const type = isRiver ? "river" : (z < -20 ? "mountain" : "hill");
+      strokes.push({
+        x,
+        y: isRiver ? -1.48 + Math.random() * 0.06 : y + Math.random() * 0.15,
+        z,
+        rx: isRiver ? -Math.PI / 2 + (Math.random() - 0.5) * 0.15 : -0.85 + (Math.random() - 0.5) * 0.55,
+        ry: (Math.random() - 0.5) * 0.9,
+        rz: (Math.random() - 0.5) * 0.5,
+        sx: isRiver ? 1.1 + Math.random() * 1.3 : 1.0 + Math.random() * 1.5,
+        sy: isRiver ? 0.65 + Math.random() * 0.4 : 0.75 + Math.random() * 0.85,
+        type,
+        seed: Math.random()
+      });
+    }
+
+    // 2. Bosquets / Cyprès impressionnistes (480 touches verticales)
+    const treeClusters = [
+      [-11, -3], [-8, -11], [10, -6], [14, -15], [-16, -16], [6, -19], [-4, -22]
+    ];
+    treeClusters.forEach(([cx, cz]) => {
+      for (let i = 0; i < 68; i++) {
+        const tx = cx + (Math.random() - 0.5) * 4.5;
+        const tz = cz + (Math.random() - 0.5) * 4.5;
+        const base = terrainHeight(tx, tz);
+        const h = Math.random() * 2.8;
+        strokes.push({
+          x: tx,
+          y: base + 0.4 + h,
+          z: tz,
+          rx: (Math.random() - 0.5) * 0.35,
+          ry: (Math.random() - 0.5) * 1.2,
+          rz: Math.PI / 2 + (Math.random() - 0.5) * 0.3,
+          sx: 0.9 + Math.random() * 0.9,
+          sy: 0.65 + Math.random() * 0.6,
+          type: "tree",
+          seed: Math.random()
+        });
+      }
+    });
+
+    // 3. Ciel, nuages & touches lumineuses (1100 touches en arrière-plan)
+    for (let i = 0; i < 1100; i++) {
+      const angle = (Math.random() - 0.5) * 2.1;
+      const dist = 34 + Math.random() * 22;
+      const x = Math.sin(angle) * dist * 1.35;
+      const z = -Math.cos(angle) * dist + 10;
+      const y = 3.2 + Math.random() * 22;
+      const isHighlight = Math.random() > 0.78;
+      strokes.push({
+        x, y, z,
+        rx: (Math.random() - 0.5) * 0.25,
+        ry: -angle * 0.6 + (Math.random() - 0.5) * 0.35,
+        rz: (Math.random() - 0.5) * 0.35,
+        sx: isHighlight ? 1.1 + Math.random() * 1.2 : 2.4 + Math.random() * 3.2,
+        sy: isHighlight ? 0.7 + Math.random() * 0.5 : 1.0 + Math.random() * 1.3,
+        type: isHighlight ? "highlight" : "sky",
+        seed: Math.random()
+      });
+    }
+
+    rebuildMeshFromStrokes();
+  }
+
+  function pickPaletteColor(stroke, isDark) {
+    const s = stroke.seed;
+    const c = new THREE.Color();
+
+    if (stroke.plyColor) {
+      return c.setRGB(stroke.plyColor[0], stroke.plyColor[1], stroke.plyColor[2]);
+    }
+
+    if (!isDark) {
+      // Palette Monet / Matinée lumineuse
+      if (stroke.type === "sky") {
+        const pal = ["#9dc1e6", "#b8d5ef", "#d6e5f2", "#f6ebd4", "#e7d8c9"];
+        c.set(pal[Math.floor(s * pal.length)]);
+      } else if (stroke.type === "highlight") {
+        const pal = ["#fff8e7", "#fde2a8", "#f6c98e", "#e8f2fc"];
+        c.set(pal[Math.floor(s * pal.length)]);
+      } else if (stroke.type === "mountain") {
+        const pal = ["#7b92a6", "#8ea5b2", "#9fb4b0", "#6e8699"];
+        c.set(pal[Math.floor(s * pal.length)]);
+      } else if (stroke.type === "river") {
+        const pal = ["#79a7c7", "#a9cde3", "#f7e5be", "#8fb8d6"];
+        c.set(pal[Math.floor(s * pal.length)]);
+      } else if (stroke.type === "tree") {
+        const pal = ["#2d533c", "#3c6b4b", "#4f7d52", "#223f2e"];
+        c.set(pal[Math.floor(s * pal.length)]);
+      } else {
+        const pal = ["#64884c", "#7fa059", "#9ab56c", "#c6b96e", "#527541"];
+        c.set(pal[Math.floor(s * pal.length)]);
+      }
+    } else {
+      // Palette Nuit Étoilée (Van Gogh / Bleu nuit & Or)
+      if (stroke.type === "sky") {
+        const pal = ["#0c1730", "#13264d", "#1d3b70", "#101e3d", "#244c85"];
+        c.set(pal[Math.floor(s * pal.length)]);
+      } else if (stroke.type === "highlight") {
+        const pal = ["#fbbf24", "#fde68a", "#7dd3fc", "#38bdf8"];
+        c.set(pal[Math.floor(s * pal.length)]);
+      } else if (stroke.type === "mountain") {
+        const pal = ["#142138", "#1d2f4d", "#101a2e"];
+        c.set(pal[Math.floor(s * pal.length)]);
+      } else if (stroke.type === "river") {
+        const pal = ["#1d4d7a", "#38bdf8", "#f59e0b", "#133252"];
+        c.set(pal[Math.floor(s * pal.length)]);
+      } else if (stroke.type === "tree") {
+        const pal = ["#0a161b", "#0f2224", "#16302f"];
+        c.set(pal[Math.floor(s * pal.length)]);
+      } else {
+        const pal = ["#12242c", "#18333a", "#1f4245", "#0e1d26"];
+        c.set(pal[Math.floor(s * pal.length)]);
+      }
+    }
+    return c;
+  }
+
+  function rebuildMeshFromStrokes() {
+    if (instancedMesh) {
+      scene.remove(instancedMesh);
+      instancedMesh.dispose();
+    }
+
+    instancedMesh = new THREE.InstancedMesh(strokeGeo, strokeMat, strokes.length);
+    const dummy = new THREE.Object3D();
+
+    for (let i = 0; i < strokes.length; i++) {
+      const st = strokes[i];
+      dummy.position.set(st.x, st.y, st.z);
+      dummy.rotation.set(st.rx, st.ry, st.rz);
+      dummy.scale.set(st.sx, st.sy, 1);
+      dummy.updateMatrix();
+      instancedMesh.setMatrixAt(i, dummy.matrix);
+    }
+    instancedMesh.instanceMatrix.needsUpdate = true;
+    scene.add(instancedMesh);
+    applyThemeColors();
+  }
+
+  function applyThemeColors() {
+    const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+    const bgHex = isDark ? 0x080d17 : 0xdce7f0;
+    scene.background = new THREE.Color(bgHex);
+    scene.fog = new THREE.FogExp2(bgHex, customPlyMode ? 0.008 : 0.017);
+
+    if (!instancedMesh) return;
+    for (let i = 0; i < strokes.length; i++) {
+      instancedMesh.setColorAt(i, pickPaletteColor(strokes[i], isDark));
+    }
+    if (instancedMesh.instanceColor) instancedMesh.instanceColor.needsUpdate = true;
+  }
+
+  // Support simple de chargement de fichier .ply (ASCII) -> converti en touches d'huile 3D
+  function loadPlyFile(file) {
+    const reader = new FileReader();
+    reader.onload = () => {
+      const text = String(reader.result || "");
+      const headerEnd = text.indexOf("end_header");
+      if (headerEnd === -1) return;
+
+      const header = text.slice(0, headerEnd);
+      if (header.includes("format binary")) {
+        alert("Ce chargeur léger supporte les fichiers .ply en format ASCII.");
+        return;
+      }
+
+      const lines = text.slice(headerEnd + 10).trim().split(/\r?\n/);
+      const maxStrokes = 8000;
+      const step = Math.max(1, Math.floor(lines.length / maxStrokes));
+      const pts = [];
+
+      let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity, minZ = Infinity, maxZ = -Infinity;
+      for (let i = 0; i < lines.length; i += step) {
+        const parts = lines[i].trim().split(/\s+/).map(Number);
+        if (parts.length < 3 || Number.isNaN(parts[0])) continue;
+        const [x, y, z] = parts;
+        const r = parts.length >= 6 ? (parts[3] > 1 ? parts[3] / 255 : Math.max(0, Math.min(1, 0.5 + parts[3] * 0.28))) : 0.7;
+        const g = parts.length >= 6 ? (parts[4] > 1 ? parts[4] / 255 : Math.max(0, Math.min(1, 0.5 + parts[4] * 0.28))) : 0.78;
+        const b = parts.length >= 6 ? (parts[5] > 1 ? parts[5] / 255 : Math.max(0, Math.min(1, 0.5 + parts[5] * 0.28))) : 0.85;
+        pts.push({ x, y, z, col: [r, g, b] });
+        if (x < minX) minX = x; if (x > maxX) maxX = x;
+        if (y < minY) minY = y; if (y > maxY) maxY = y;
+        if (z < minZ) minZ = z; if (z > maxZ) maxZ = z;
+      }
+
+      if (pts.length < 10) return;
+      const cx = (minX + maxX) / 2, cy = (minY + maxY) / 2, cz = (minZ + maxZ) / 2;
+      const span = Math.max(maxX - minX, maxY - minY, maxZ - minZ) || 1;
+      const scale = 14 / span;
+
+      strokes.length = 0;
+      pts.forEach((p) => {
+        strokes.push({
+          x: (p.x - cx) * scale,
+          y: (p.y - cy) * scale + 2.5,
+          z: (p.z - cz) * scale - 2,
+          rx: (Math.random() - 0.5) * 1.4,
+          ry: (Math.random() - 0.5) * 1.4,
+          rz: (Math.random() - 0.5) * 1.4,
+          sx: 0.42 + Math.random() * 0.35,
+          sy: 0.32 + Math.random() * 0.25,
+          type: "ply",
+          seed: Math.random(),
+          plyColor: p.col
+        });
+      });
+
+      customPlyMode = true;
+      rebuildMeshFromStrokes();
+    };
+    reader.readAsText(file);
+  }
+
+  buildProceduralLandscape();
+  window.addEventListener("themechange", applyThemeColors);
+  window.addEventListener("loadplyfile", (e) => loadPlyFile(e.detail.file));
+
+  // Parallaxe souris + avance douce au scroll + orbite libre en mode "Vue 3D"
+  let mouseX = 0, mouseY = 0;
+  let orbitYaw = 0, orbitPitch = 0;
+  let isDragging = false, prevX = 0, prevY = 0;
+
+  window.addEventListener("mousemove", (e) => {
+    mouseX = (e.clientX / window.innerWidth) * 2 - 1;
+    mouseY = (e.clientY / window.innerHeight) * 2 - 1;
+  });
+
+  canvas.addEventListener("pointerdown", (e) => {
+    if (!document.body.classList.contains("canvas-explore")) return;
     isDragging = true;
     prevX = e.clientX;
     prevY = e.clientY;
@@ -348,8 +529,8 @@ function initHero3DModel() {
 
   window.addEventListener("pointermove", (e) => {
     if (!isDragging) return;
-    targetRotY += (e.clientX - prevX) * 0.012;
-    targetRotX = Math.max(-0.5, Math.min(0.6, targetRotX + (e.clientY - prevY) * 0.008));
+    orbitYaw += (e.clientX - prevX) * 0.006;
+    orbitPitch = Math.max(-0.45, Math.min(0.45, orbitPitch + (e.clientY - prevY) * 0.004));
     prevX = e.clientX;
     prevY = e.clientY;
   });
@@ -357,132 +538,28 @@ function initHero3DModel() {
   window.addEventListener("pointerup", () => { isDragging = false; });
 
   window.addEventListener("resize", () => {
-    if (!container.clientWidth) return;
-    camera.aspect = container.clientWidth / container.clientHeight;
+    camera.aspect = window.innerWidth / window.innerHeight;
     camera.updateProjectionMatrix();
-    renderer.setSize(container.clientWidth, container.clientHeight);
+    renderer.setSize(window.innerWidth, window.innerHeight);
   });
 
   const clock = new THREE.Clock();
   function animate() {
     requestAnimationFrame(animate);
     const t = clock.getElapsedTime();
+    const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    const scrollProgress = Math.min(1, window.scrollY / maxScroll);
 
-    sculpture.position.y = Math.sin(t * 1.4) * 0.14;
-    sculpture.rotation.y += (targetRotY - sculpture.rotation.y) * 0.06;
-    sculpture.rotation.x += (targetRotX - sculpture.rotation.x) * 0.06;
+    const targetX = mouseX * 2.2 + Math.sin(t * 0.18) * 0.5 + orbitYaw * 6;
+    const targetY = 3.6 - mouseY * 0.8 - scrollProgress * 1.1 + orbitPitch * 4;
+    const targetZ = 13.5 - scrollProgress * 6.5;
 
-    core.rotation.y = t * 0.65;
-    core.rotation.x = Math.sin(t * 0.5) * 0.25;
-    core.position.y = 1.05 + Math.sin(t * 2.1) * 0.08;
-    ring.rotation.z = t * 0.55;
-
-    dirLight.position.x += (lightTargetX - dirLight.position.x) * 0.05;
+    camera.position.x += (targetX - camera.position.x) * 0.04;
+    camera.position.y += (targetY - camera.position.y) * 0.04;
+    camera.position.z += (targetZ - camera.position.z) * 0.04;
+    camera.lookAt(mouseX * 1.2 + orbitYaw * 2, 1.4 - scrollProgress * 0.6, -12);
 
     renderer.render(scene, camera);
   }
   animate();
-}
-
-function initPlaitLandscape() {
-  const canvas = document.getElementById("plaitLandscapeCanvas");
-  const ctx = canvas.getContext("2d");
-
-  function drawLandscape() {
-    const w = canvas.width = canvas.parentElement.clientWidth || 1200;
-    const h = canvas.height = canvas.parentElement.clientHeight || 310;
-    const isDark = document.documentElement.getAttribute("data-theme") === "dark";
-
-    const sky = ctx.createLinearGradient(0, 0, w * 0.85, h * 0.65);
-    if (isDark) {
-      sky.addColorStop(0, "#0c100e");
-      sky.addColorStop(0.55, "#172520");
-      sky.addColorStop(1, "#253a30");
-    } else {
-      sky.addColorStop(0, "#faf7f0");
-      sky.addColorStop(0.55, "#f3e6cf");
-      sky.addColorStop(1, "#fde1b4");
-    }
-    ctx.fillStyle = sky;
-    ctx.fillRect(0, 0, w, h);
-
-    const sunX = w * 0.82;
-    const sunY = h * 0.22;
-    const glow = ctx.createRadialGradient(sunX, sunY, 8, sunX, sunY, w * 0.28);
-    glow.addColorStop(0, isDark ? "rgba(216, 243, 220, 0.35)" : "rgba(255, 246, 214, 0.92)");
-    glow.addColorStop(1, "rgba(255, 255, 255, 0)");
-    ctx.fillStyle = glow;
-    ctx.fillRect(0, 0, w, h);
-
-    if (isDark) {
-      ctx.fillStyle = "rgba(255, 255, 255, 0.55)";
-      for (let i = 0; i < 42; i++) {
-        const sx = ((i * 197) % w);
-        const sy = ((i * 73) % (h * 0.35));
-        ctx.fillRect(sx, sy, 1.5, 1.5);
-      }
-    }
-
-    const drawHill = (baseY, amp, freq, phase, color) => {
-      ctx.beginPath();
-      ctx.moveTo(0, h);
-      for (let x = 0; x <= w; x += 12) {
-        const y = baseY + Math.sin(x * freq + phase) * amp + Math.cos(x * freq * 0.55) * (amp * 0.45);
-        ctx.lineTo(x, y);
-      }
-      ctx.lineTo(w, h);
-      ctx.closePath();
-      ctx.fillStyle = color;
-      ctx.fill();
-    };
-
-    if (isDark) {
-      drawHill(h * 0.34, 24, 0.0045, 0.6, "#1b2822");
-      drawHill(h * 0.47, 26, 0.0055, 2.2, "#1f3228");
-      drawHill(h * 0.62, 28, 0.005, 4.1, "#182b20");
-    } else {
-      drawHill(h * 0.34, 24, 0.0045, 0.6, "#c9d2c2");
-      drawHill(h * 0.47, 26, 0.0055, 2.2, "#9eae78");
-      drawHill(h * 0.62, 28, 0.005, 4.1, "#7b9146");
-    }
-
-    ctx.beginPath();
-    ctx.moveTo(w * 0.56, h * 0.48);
-    ctx.bezierCurveTo(w * 0.72, h * 0.54, w * 0.52, h * 0.68, w * 0.88, h * 0.86);
-    ctx.lineTo(w * 0.98, h * 0.86);
-    ctx.bezierCurveTo(w * 0.62, h * 0.66, w * 0.78, h * 0.54, w * 0.61, h * 0.48);
-    ctx.closePath();
-    ctx.fillStyle = isDark ? "rgba(167, 219, 198, 0.35)" : "rgba(255, 244, 214, 0.82)";
-    ctx.fill();
-
-    drawHill(h * 0.74, 24, 0.0042, 0.8, isDark ? "#122118" : "#5e7430");
-    drawHill(h * 0.87, 16, 0.006, 3.0, isDark ? "#0d1812" : "#3f5321");
-
-    const hx = w * 0.34;
-    const hy = h * 0.68;
-    ctx.fillStyle = isDark ? "#232b26" : "#efe9dc";
-    ctx.fillRect(hx, hy, 34, 20);
-    ctx.beginPath();
-    ctx.moveTo(hx - 4, hy);
-    ctx.lineTo(hx + 17, hy - 14);
-    ctx.lineTo(hx + 38, hy);
-    ctx.closePath();
-    ctx.fillStyle = isDark ? "#171c19" : "#6c5243";
-    ctx.fill();
-
-    ctx.fillStyle = isDark ? "#fbbf24" : "#4a5d4e";
-    ctx.fillRect(hx + 6, hy + 6, 6, 6);
-    ctx.fillRect(hx + 20, hy + 6, 6, 6);
-
-    ctx.fillStyle = isDark ? "rgba(0, 0, 0, 0.16)" : "rgba(28, 36, 24, 0.065)";
-    for (let y = 0; y < h; y += 4) {
-      for (let x = (y % 8 === 0 ? 0 : 2); x < w; x += 4) {
-        ctx.fillRect(x, y, 1.2, 1.2);
-      }
-    }
-  }
-
-  drawLandscape();
-  window.addEventListener("resize", drawLandscape);
-  window.addEventListener("themechange", drawLandscape);
 }
