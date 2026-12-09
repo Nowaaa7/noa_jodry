@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Noa Jodry — Portfolio BUT R&T (Cybersécurité)</title>
+  <title>Noa Jodry — Portfolio BUT R&amp;T (Cybersécurité)</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=8">
+  <link rel="stylesheet" href="assets/css/style.css?v=9">
   <link rel="icon" type="image/png" href="assets/favicon.png">
 </head>
 <body>
@@ -14,7 +14,8 @@
   <nav id="mainNavbar" class="navbar navbar-expand-lg fixed-top navbar-dark">
     <div class="container">
       <a class="navbar-brand" href="index.html">
-        <span class="brand-dot"></span> Noa Jodry
+        <span class="brand-mark"><i class="bi bi-hdd-network"></i></span>
+        <span>noa</span><span class="brand-dot"></span>
       </a>
       <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navCollapse">
         <span class="navbar-toggler-icon"></span>
@@ -26,7 +27,7 @@
           <li class="nav-item"><a class="nav-link" href="competences.html">Compétences &amp; AC</a></li>
           <li class="nav-item"><a class="nav-link" href="projets.html">Projets &amp; Homelab</a></li>
         </ul>
-        <div class="d-flex gap-2 mt-2 mt-lg-0">
+        <div class="d-flex align-items-center gap-2 mt-2 mt-lg-0">
           <a class="btn btn-outline-light btn-sm px-3" href="https://github.com/Nowaaa7" target="_blank" rel="noopener">
             <i class="bi bi-github me-1"></i> GitHub
           </a>
@@ -41,151 +42,127 @@
   <section class="hero">
     <div class="container">
 
-      <!-- HEADER ÉDITORIAL FAÇON APPLE STORE -->
-      <div class="row align-items-end justify-content-between gy-4 mb-5 reveal">
-        <div class="col-lg-7">
-          <h1 class="store-headline mb-0">
-            <span class="name-gradient">Portfolio.</span>
-            <span class="text-muted fw-semibold d-block d-md-inline" style="font-size: clamp(1.5rem, 3vw, 2.3rem);">
-              Réseaux, Systèmes &amp; Cybersécurité.
-            </span>
+      <div class="row align-items-center gy-4 mb-5">
+        <div class="col-lg-6 reveal">
+          <div class="status-badge mb-4">
+            <span class="status-pulse"></span>
+            BUT 2 R&amp;T · Cybersécurité · IUT de Béthune
+          </div>
+
+          <h1 class="hero-headline mb-3">
+            Réseaux, systèmes<br>
+            &amp; <span class="serif-accent">cybersécurité</span>.
           </h1>
+
+          <p class="lead text-muted mb-4" style="font-size: 1.04rem; max-width: 520px;">
+            Je suis <strong class="text-white">Noa Jodry</strong>. Je conçois et sécurise des infrastructures réseau, j'auto-héberge mes services sur un Homelab Linux/Docker et je documente mes 41 apprentissages critiques.
+          </p>
+
+          <div class="liquid-dock mb-3">
+            <a href="competences.html" class="btn is-active"><i class="bi bi-layers me-1"></i> 41 AC</a>
+            <a href="projets.html" class="btn"><i class="bi bi-hdd-rack me-1"></i> Projets</a>
+            <a href="cv.html" class="btn"><i class="bi bi-file-earmark-person me-1"></i> CV</a>
+          </div>
         </div>
-        <div class="col-lg-4 text-lg-end">
-          <div class="d-inline-flex align-items-center gap-3 text-start">
-            <img src="assets/img/profile.png" alt="Noa Jodry" class="hero-avatar">
-            <div>
-              <div class="fw-semibold" style="font-size: 0.94rem;">Noa Jodry · BUT 2 R&amp;T</div>
-              <div class="d-flex flex-column">
-                <a href="cv.html" class="apple-link">Consulter mon CV <i class="bi bi-arrow-up-right"></i></a>
-                <a href="mailto:noajodry7@gmail.com" class="apple-link">Me contacter <i class="bi bi-arrow-up-right"></i></a>
-              </div>
-            </div>
+
+        <div class="col-lg-6 reveal delay-1">
+          <div class="stage-3d-wrap">
+            <canvas id="hero3dCanvas" aria-label="Modèle 3D interactif Homelab et cœur réseau"></canvas>
+            <span class="stage-3d-hint">Bouge la souris ou fais glisser le modèle 3D</span>
           </div>
         </div>
       </div>
 
-      <!-- DOCK DE NAVIGATION RAPIDE AVEC BULLE LIQUID GLASS -->
-      <div class="mb-4 reveal">
-        <div class="liquid-dock">
-          <a href="competences.html" class="btn is-active"><i class="bi bi-layers me-1"></i> 41 Apprentissages Critiques</a>
-          <a href="projets.html" class="btn"><i class="bi bi-hdd-rack me-1"></i> Projets &amp; Homelab</a>
-          <a href="cv.html" class="btn"><i class="bi bi-file-earmark-person me-1"></i> Parcours &amp; CV</a>
-          <a href="assets/CV_Noa_Jodry_2026.pdf" target="_blank" class="btn"><i class="bi bi-download me-1"></i> CV PDF</a>
+      <div class="pt-4 mb-5 reveal delay-1">
+        <div class="d-flex flex-wrap justify-content-between align-items-end mb-4 gap-2">
+          <div>
+            <div class="eyebrow">Référentiel National BUT R&amp;T</div>
+            <h2 class="h3 fw-bold mb-0">5 pôles de compétences</h2>
+          </div>
+          <a href="competences.html" class="editorial-link">
+            Voir la démarche réflexive <i class="bi bi-arrow-right"></i>
+          </a>
         </div>
-      </div>
-
-      <!-- BANDEAU HORIZONTAL D'ICÔNES FAÇON APPLE STORE -->
-      <div class="apple-icon-strip mb-5 reveal delay-1">
-        <a href="competences.html" class="apple-icon-tile">
-          <div class="apple-tile-visual"><i class="bi bi-router"></i></div>
-          <span>Réseaux</span>
-        </a>
-        <a href="competences.html" class="apple-icon-tile">
-          <div class="apple-tile-visual"><i class="bi bi-shield-lock"></i></div>
-          <span>Cybersécurité</span>
-        </a>
-        <a href="projets.html" class="apple-icon-tile">
-          <div class="apple-tile-visual"><i class="bi bi-hdd-rack"></i></div>
-          <span>Homelab</span>
-        </a>
-        <a href="projets.html" class="apple-icon-tile">
-          <div class="apple-tile-visual"><i class="bi bi-box-seam"></i></div>
-          <span>Docker</span>
-        </a>
-        <a href="competences.html" class="apple-icon-tile">
-          <div class="apple-tile-visual"><i class="bi bi-terminal"></i></div>
-          <span>Linux &amp; AD</span>
-        </a>
-        <a href="projets.html" class="apple-icon-tile">
-          <div class="apple-tile-visual"><i class="bi bi-filetype-py"></i></div>
-          <span>Python</span>
-        </a>
-        <a href="projets.html" class="apple-icon-tile">
-          <div class="apple-tile-visual"><i class="bi bi-telephone"></i></div>
-          <span>VoIP SIP</span>
-        </a>
-        <a href="cv.html" class="apple-icon-tile">
-          <div class="apple-tile-visual"><i class="bi bi-patch-check"></i></div>
-          <span>Certifs Cisco</span>
-        </a>
-      </div>
-
-      <!-- SECTION 1 : LES 5 PÔLES (CARTES PASTEL FAÇON APPLE STORE) -->
-      <div class="mb-5 reveal delay-1">
-        <h2 class="store-subhead mb-4">
-          Les 5 pôles de compétences. <span>Du réseau local à la cybersécurité.</span>
-        </h2>
 
         <div class="row g-4">
           <div class="col-md-6 col-lg-4">
-            <div class="apple-card apple-tint-rose p-4 h-100 hover-lift d-flex flex-column">
-              <div class="apple-eyebrow">Niveaux 1 &amp; 2</div>
-              <h3 class="h4 fw-bold mb-2">Administrer</h3>
-              <p class="small mb-4" style="color: #3a3a40;">VLANs, STP, routage dynamique OSPF/BGP, HSRP, Active Directory et virtualisation ESXi &amp; Docker.</p>
+            <div class="editorial-card p-4 h-100 hover-lift d-flex flex-column">
+              <div class="d-flex justify-content-between align-items-center mb-4">
+                <div class="icon-chip"><i class="bi bi-hdd-network"></i></div>
+                <span class="eyebrow mb-0">Niveaux 1 &amp; 2</span>
+              </div>
+              <h3 class="h5 fw-bold mb-2">Administrer</h3>
+              <p class="text-muted small mb-4">VLANs, STP, routage dynamique OSPF/BGP, HSRP, Active Directory et virtualisation ESXi &amp; Docker.</p>
               <div class="mt-auto d-flex justify-content-between align-items-center">
-                <span class="small fw-semibold">12 AC suivis</span>
-                <a href="competences.html" class="apple-circle-btn" aria-label="Voir Administrer"><i class="bi bi-chevron-right"></i></a>
+                <span class="small fw-medium text-muted">12 AC suivis</span>
+                <a href="competences.html" class="circle-arrow" aria-label="Administrer"><i class="bi bi-arrow-right"></i></a>
               </div>
             </div>
           </div>
 
           <div class="col-md-6 col-lg-4">
-            <div class="apple-card apple-tint-sky p-4 h-100 hover-lift d-flex flex-column">
-              <div class="apple-eyebrow">Niveaux 1 &amp; 2</div>
-              <h3 class="h4 fw-bold mb-2">Connecter</h3>
-              <p class="small mb-4" style="color: #3a3a40;">Analyse spectrale, fibre optique GPON, tunnels VPN IPsec/WireGuard et téléphonie IP Asterisk.</p>
+            <div class="editorial-card p-4 h-100 hover-lift d-flex flex-column">
+              <div class="d-flex justify-content-between align-items-center mb-4">
+                <div class="icon-chip"><i class="bi bi-broadcast-pin"></i></div>
+                <span class="eyebrow mb-0">Niveaux 1 &amp; 2</span>
+              </div>
+              <h3 class="h5 fw-bold mb-2">Connecter</h3>
+              <p class="text-muted small mb-4">Analyse spectrale, fibre optique GPON, tunnels VPN IPsec/WireGuard et téléphonie IP Asterisk (SIP/TFTP).</p>
               <div class="mt-auto d-flex justify-content-between align-items-center">
-                <span class="small fw-semibold">10 AC suivis</span>
-                <a href="competences.html" class="apple-circle-btn" aria-label="Voir Connecter"><i class="bi bi-chevron-right"></i></a>
+                <span class="small fw-medium text-muted">10 AC suivis</span>
+                <a href="competences.html" class="circle-arrow" aria-label="Connecter"><i class="bi bi-arrow-right"></i></a>
               </div>
             </div>
           </div>
 
           <div class="col-md-6 col-lg-4">
-            <div class="apple-card apple-tint-violet p-4 h-100 hover-lift d-flex flex-column">
-              <div class="apple-eyebrow">Niveaux 1 &amp; 2</div>
-              <h3 class="h4 fw-bold mb-2">Programmer</h3>
-              <p class="small mb-4" style="color: #3a3a40;">Scripts Python, Bash &amp; PowerShell, applications Web Flask, sockets TCP, PostgreSQL et n8n.</p>
+            <div class="editorial-card p-4 h-100 hover-lift d-flex flex-column">
+              <div class="d-flex justify-content-between align-items-center mb-4">
+                <div class="icon-chip"><i class="bi bi-terminal"></i></div>
+                <span class="eyebrow mb-0">Niveaux 1 &amp; 2</span>
+              </div>
+              <h3 class="h5 fw-bold mb-2">Programmer</h3>
+              <p class="text-muted small mb-4">Scripting Python, Bash &amp; PowerShell, applications Flask, sockets TCP, PostgreSQL et n8n.</p>
               <div class="mt-auto d-flex justify-content-between align-items-center">
-                <span class="small fw-semibold">11 AC suivis</span>
-                <a href="competences.html" class="apple-circle-btn" aria-label="Voir Programmer"><i class="bi bi-chevron-right"></i></a>
+                <span class="small fw-medium text-muted">11 AC suivis</span>
+                <a href="competences.html" class="circle-arrow" aria-label="Programmer"><i class="bi bi-arrow-right"></i></a>
               </div>
             </div>
           </div>
 
           <div class="col-md-6">
-            <div class="apple-card apple-tint-mint p-4 h-100 hover-lift d-flex flex-column">
-              <div class="apple-eyebrow">Parcours Cybersécurité · BUT 2</div>
-              <h3 class="h4 fw-bold mb-2">Sécuriser un SI</h3>
-              <p class="small mb-4" style="color: #3a3a40;">Durcissement Linux/Windows Server, pare-feu stateful, DMZ, PKI OpenSSL et guides d'hygiène ANSSI.</p>
+            <div class="editorial-card p-4 h-100 hover-lift d-flex flex-column">
+              <div class="d-flex justify-content-between align-items-center mb-4">
+                <div class="icon-chip"><i class="bi bi-shield-lock"></i></div>
+                <span class="eyebrow mb-0">Spécialité Cyber · BUT 2</span>
+              </div>
+              <h3 class="h5 fw-bold mb-2">Sécuriser un SI</h3>
+              <p class="text-muted small mb-4">Durcissement Linux/Windows Server, pare-feu stateful, cloisonnement DMZ, PKI OpenSSL et guides ANSSI.</p>
               <div class="mt-auto d-flex justify-content-between align-items-center">
-                <span class="small fw-semibold">6 AC Cyber</span>
-                <a href="competences.html" class="apple-circle-btn" aria-label="Voir Sécuriser"><i class="bi bi-chevron-right"></i></a>
+                <span class="small fw-medium text-muted">6 AC Cyber</span>
+                <a href="competences.html" class="circle-arrow" aria-label="Sécuriser"><i class="bi bi-arrow-right"></i></a>
               </div>
             </div>
           </div>
 
           <div class="col-md-6">
-            <div class="apple-card apple-tint-amber p-4 h-100 hover-lift d-flex flex-column">
-              <div class="apple-eyebrow">Parcours Cybersécurité · BUT 2</div>
-              <h3 class="h4 fw-bold mb-2">Surveiller un SI</h3>
-              <p class="small mb-4" style="color: #3a3a40;">Audits Nmap &amp; Gobuster, analyse Wireshark, protection ClamAV et veille automatisée CERT-FR.</p>
+            <div class="editorial-card p-4 h-100 hover-lift d-flex flex-column">
+              <div class="d-flex justify-content-between align-items-center mb-4">
+                <div class="icon-chip"><i class="bi bi-eye"></i></div>
+                <span class="eyebrow mb-0">Spécialité Cyber · BUT 2</span>
+              </div>
+              <h3 class="h5 fw-bold mb-2">Surveiller un SI</h3>
+              <p class="text-muted small mb-4">Audits Nmap &amp; Gobuster, inspection Wireshark, protection ClamAV et veille automatisée CERT-FR.</p>
               <div class="mt-auto d-flex justify-content-between align-items-center">
-                <span class="small fw-semibold">2 AC Cyber</span>
-                <a href="competences.html" class="apple-circle-btn" aria-label="Voir Surveiller"><i class="bi bi-chevron-right"></i></a>
+                <span class="small fw-medium text-muted">2 AC Cyber</span>
+                <a href="competences.html" class="circle-arrow" aria-label="Surveiller"><i class="bi bi-arrow-right"></i></a>
               </div>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- SECTION 2 : ENVIRONNEMENT TECHNIQUE -->
       <div class="pt-3 reveal delay-2">
-        <h2 class="store-subhead mb-4">
-          Mon environnement. <span>Conçu pour expérimenter au quotidien.</span>
-        </h2>
-
         <div class="row g-4">
           <div class="col-lg-7">
             <div class="terminal-window h-100 d-flex flex-column">
@@ -196,13 +173,13 @@
                 <span class="ms-2 small" style="color: rgba(255,255,255,0.55);">noa@homelab-thinkpad — zsh</span>
               </div>
               <div class="terminal-body my-auto">
-                <div class="mb-2"><span style="color:#64d2ff;">~</span> $ cat current_status.json</div>
+                <div class="mb-2"><span style="color:#4ade80;">~</span> $ cat current_status.json</div>
                 <div class="ps-2">
                   {<br>
-                  &nbsp;&nbsp;<span style="color:#64d2ff;">"formation"</span>: "BUT2 R&amp;T — Parcours Cybersécurité (IUT de Béthune)",<br>
-                  &nbsp;&nbsp;<span style="color:#64d2ff;">"posture"</span>: "Niveau 2 : Analytique &amp; Réflexif",<br>
-                  &nbsp;&nbsp;<span style="color:#64d2ff;">"homelab"</span>: ["Linux Mint Server", "Docker", "PostgreSQL", "n8n"],<br>
-                  &nbsp;&nbsp;<span style="color:#64d2ff;">"certifications"</span>: ["Cisco Cybersecurity", "NDG Linux", "Python 1"]<br>
+                  &nbsp;&nbsp;<span style="color:#4ade80;">"formation"</span>: "BUT2 R&amp;T — Parcours Cybersécurité",<br>
+                  &nbsp;&nbsp;<span style="color:#4ade80;">"posture"</span>: "Niveau 2 : Analytique &amp; Réflexif",<br>
+                  &nbsp;&nbsp;<span style="color:#4ade80;">"homelab"</span>: ["Linux Server", "Docker", "PostgreSQL", "n8n"],<br>
+                  &nbsp;&nbsp;<span style="color:#4ade80;">"certifications"</span>: ["Cisco Cybersecurity", "NDG Linux", "Python 1"]<br>
                   }
                 </div>
               </div>
@@ -210,15 +187,15 @@
           </div>
 
           <div class="col-lg-5">
-            <div class="apple-card p-4 h-100 d-flex flex-column justify-content-between">
+            <div class="editorial-card p-4 h-100 d-flex flex-column justify-content-between">
               <div>
-                <div class="apple-eyebrow">Stack principale</div>
-                <h3 class="h5 fw-bold mb-3">Outils maîtrisés en BUT 2</h3>
+                <div class="eyebrow">Environnement quotidien</div>
+                <h3 class="h5 fw-bold mb-3">Outils &amp; Technologies</h3>
                 <div class="d-flex flex-wrap gap-1 mb-4">
                   <span class="skill-tag">Cisco IOS</span>
                   <span class="skill-tag">Linux CLI</span>
-                  <span class="skill-tag">Windows Server AD</span>
-                  <span class="skill-tag">Docker &amp; Portainer</span>
+                  <span class="skill-tag">Active Directory</span>
+                  <span class="skill-tag">Docker</span>
                   <span class="skill-tag">VMware ESXi</span>
                   <span class="skill-tag">Python &amp; Flask</span>
                   <span class="skill-tag">PostgreSQL</span>
@@ -227,9 +204,9 @@
                   <span class="skill-tag">Asterisk VoIP</span>
                 </div>
               </div>
-              <div class="d-flex justify-content-between align-items-center pt-3 border-top">
-                <span class="small text-muted">41 AC documentés · 3 certifications</span>
-                <a href="projets.html" class="apple-link">Voir les projets <i class="bi bi-chevron-right"></i></a>
+              <div class="d-flex justify-content-between align-items-center pt-3 border-top" style="border-color: var(--border-subtle) !important;">
+                <span class="small text-muted">41 AC · 3 certifications</span>
+                <a href="projets.html" class="editorial-link">Voir les projets <i class="bi bi-arrow-right"></i></a>
               </div>
             </div>
           </div>
@@ -239,15 +216,71 @@
     </div>
   </section>
 
-  <footer class="site-footer text-center">
-    <div class="container">
-      <p class="mb-0 text-muted">© <span id="year"></span> Noa Jodry — Portfolio BUT R&amp;T (Cybersécurité) · <a href="mentions_legales.html">Mentions légales</a></p>
+  <footer class="plait-footer">
+    <div class="container plait-footer-content">
+      <div class="row gy-4 justify-content-between">
+        <div class="col-lg-4">
+          <a class="navbar-brand mb-3" href="index.html">
+            <span class="brand-mark"><i class="bi bi-hdd-network"></i></span>
+            <span>noa</span><span class="brand-dot"></span>
+          </a>
+          <p class="text-muted small mb-3" style="max-width: 290px;">
+            Portfolio BUT Réseaux &amp; Télécommunications (Parcours Cybersécurité). Pensé pour documenter mes projets, mon Homelab et ma progression.
+          </p>
+          <div class="d-flex gap-2">
+            <a class="social-btn" href="https://github.com/Nowaaa7" target="_blank" rel="noopener" aria-label="GitHub"><i class="bi bi-github"></i></a>
+            <a class="social-btn" href="https://www.linkedin.com/in/noa-jodry-8a71953a7/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+            <a class="social-btn" href="mailto:noajodry7@gmail.com" aria-label="Email"><i class="bi bi-envelope"></i></a>
+          </div>
+        </div>
+
+        <div class="col-6 col-md-3 col-lg-2 plait-footer-col">
+          <h6>Navigation</h6>
+          <ul>
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="cv.html">CV &amp; Parcours</a></li>
+            <li><a href="competences.html">Compétences (41 AC)</a></li>
+            <li><a href="projets.html">Projets &amp; Homelab</a></li>
+          </ul>
+        </div>
+
+        <div class="col-6 col-md-3 col-lg-2 plait-footer-col">
+          <h6>Livrables</h6>
+          <ul>
+            <li><a href="assets/CV_Noa_Jodry_2026.pdf" target="_blank">CV PDF</a></li>
+            <li><a href="assets/Compte-Rendu%20TP1%20R203.pdf" target="_blank">TP1 R203</a></li>
+            <li><a href="assets/R101_TP6_Jodry_Noa.pdf" target="_blank">TP6 R101</a></li>
+            <li><a href="assets/main.py" target="_blank">Scripts Python</a></li>
+          </ul>
+        </div>
+
+        <div class="col-12 col-md-4 col-lg-2 plait-footer-col">
+          <h6>Infos</h6>
+          <ul>
+            <li><a href="mailto:noajodry7@gmail.com">Contact direct</a></li>
+            <li><a href="https://github.com/Nowaaa7" target="_blank" rel="noopener">GitHub @Nowaaa7</a></li>
+            <li><a href="mentions_legales.html">Mentions légales</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="plait-landscape-wrap">
+      <canvas id="plaitLandscapeCanvas" aria-hidden="true"></canvas>
+      <div class="plait-landscape-fade"></div>
+      <div class="plait-bottom-bar">
+        <div class="container d-flex flex-wrap justify-content-between gap-2">
+          <span>© <span id="year"></span> Noa Jodry. Conçu avec soin pour le BUT R&amp;T.</span>
+          <a href="mentions_legales.html">Mentions légales &amp; crédits</a>
+        </div>
+      </div>
     </div>
   </footer>
 
   <button id="backToTop" title="Remonter en haut"><i class="bi bi-arrow-up"></i></button>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="assets/js/main.js?v=8"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="assets/js/main.js?v=9"></script>
 </body>
 </html>
