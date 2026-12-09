@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Noa Jodry — Architecture &amp; Lab Interactif</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css?v=12">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+</head>
+<body>
+
+  <nav id="mainNavbar" class="navbar navbar-expand-lg navbar-dark">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">
+        <span class="brand-dot"></span> noa.jodry
+      </a>
+      <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navCollapse">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navCollapse">
+        <ul class="navbar-nav mx-auto align-items-lg-center">
+          <li class="nav-item"><a class="nav-link" href="index.html">Accueil</a></li>
+          <li class="nav-item"><a class="nav-link active" href="lab.html">Lab Interactif</a></li>
+          <li class="nav-item"><a class="nav-link" href="projets.html">Projets</a></li>
+          <li class="nav-item"><a class="nav-link" href="competences.html">Compétences &amp; AC</a></li>
+          <li class="nav-item"><a class="nav-link" href="cv.html">CV</a></li>
+        </ul>
+        <div class="d-flex gap-2 mt-2 mt-lg-0">
+          <a class="btn btn-outline-light btn-sm px-3" href="https://github.com/Nowaaa7" target="_blank" rel="noopener">
+            <i class="bi bi-github me-1"></i> GitHub
+          </a>
+          <a class="btn btn-primary btn-sm px-3" href="https://www.linkedin.com/in/noa-jodry-8a71953a7/" target="_blank" rel="noopener">
+            <i class="bi bi-linkedin me-1"></i> LinkedIn
+          </a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="cockpit-shell">
+    <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4 reveal">
+      <div>
+        <span class="eyebrow-mono"><span class="pulse-dot"></span> Architecture Live · Homelab &amp; Lab R&amp;T</span>
+        <h1 class="h2 fw-bold name-gradient mb-1 mt-1">Topologie &amp; Inspecteur Réseau</h1>
+        <p class="text-muted mb-0">Clique sur un nœud de l'infrastructure ou simule un flux pour inspecter sa configuration et ses règles de sécurité.</p>
+      </div>
+      <div class="d-flex flex-wrap gap-2">
+        <button type="button" class="btn btn-outline-light btn-sm flow-btn" data-flow="https">
+          <i class="bi bi-globe me-1"></i> Flux Web HTTPS
+        </button>
+        <button type="button" class="btn btn-outline-light btn-sm flow-btn" data-flow="vpn">
+          <i class="bi bi-shield-lock me-1"></i> Flux Admin WireGuard
+        </button>
+        <button type="button" class="btn btn-outline-light btn-sm flow-btn" data-flow="cyber">
+          <i class="bi bi-bell me-1"></i> Flux Veille CERT-FR
+        </button>
+      </div>
+    </div>
+
+    <div class="bento-grid">
+      <!-- CARTE TOPOLOGIQUE INTERACTIVE (7 colonnes) -->
+      <section class="bento-card bento-pad span-7 reveal">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <span class="eyebrow-mono">Schéma cliquable</span>
+          <span id="flowCaption" class="mono small text-muted">Flux : tous actifs</span>
+        </div>
+
+        <div class="lab-canvas-wrap">
+          <svg class="lab-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+            <line id="link-wan-vpn" class="lab-link active-flow" x1="18" y1="22" x2="50" y2="22" />
+            <line id="link-wan-srv" class="lab-link active-flow" x1="18" y1="22" x2="50" y2="54" />
+            <line id="link-vpn-srv" class="lab-link active-flow" x1="50" y1="22" x2="50" y2="54" />
+            <line id="link-srv-web" class="lab-link active-flow" x1="50" y1="54" x2="82" y2="26" />
+            <line id="link-srv-n8n" class="lab-link active-flow" x1="50" y1="54" x2="82" y2="76" />
+            <line id="link-srv-net" class="lab-link" x1="50" y1="54" x2="18" y2="78" />
+          </svg>
+
+          <button type="button" class="lab-node" data-node="wan" style="left: 18%; top: 22%;">
+            <div class="lab-node-title"><i class="bi bi-bricks text-primary"></i> Pare-feu UFW</div>
+            <div class="lab-node-sub">WAN · Fail2ban</div>
+          </button>
+
+          <button type="button" class="lab-node" data-node="vpn" style="left: 50%; top: 22%;">
+            <div class="lab-node-title"><i class="bi bi-key text-primary"></i> WireGuard VPN</div>
+            <div class="lab-node-sub">UDP :51820 · wg0</div>
+          </button>
+
+          <button type="button" class="lab-node selected" data-node="server" style="left: 50%; top: 54%;">
+            <div class="lab-node-title"><i class="bi bi-hdd-rack text-primary"></i> ThinkPad Server</div>
+            <div class="lab-node-sub">Linux · Docker · 24/7</div>
+          </button>
+
+          <button type="button" class="lab-node" data-node="web" style="left: 82%; top: 26%;">
+            <div class="lab-node-title"><i class="bi bi-database text-primary"></i> Nos Escapades</div>
+            <div class="lab-node-sub">Flask · PostgreSQL</div>
+          </button>
+
+          <button type="button" class="lab-node" data-node="n8n" style="left: 82%; top: 76%;">
+            <div class="lab-node-title"><i class="bi bi-robot text-primary"></i> Pipeline n8n</div>
+            <div class="lab-node-sub">CERT-FR · Discord</div>
+          </button>
+
+          <button type="button" class="lab-node" data-node="cisco" style="left: 18%; top: 78%;">
+            <div class="lab-node-title"><i class="bi bi-router text-primary"></i> Lab Cisco &amp; VoIP</div>
+            <div class="lab-node-sub">VLAN · OSPF · SIP</div>
+          </button>
+        </div>
+      </section>
+
+      <!-- INSPECTEUR TECHNIQUE (5 colonnes) -->
+      <aside class="bento-card bento-pad span-5 reveal d-flex flex-column justify-content-between gap-3">
+        <div>
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <span id="inspBadge" class="status-pill">NŒUD ACTIF</span>
+            <span id="inspIp" class="mono small text-muted">10.10.20.10/24</span>
+          </div>
+
+          <h2 id="inspTitle" class="h4 fw-bold mb-2">ThinkPad Server (Homelab Linux)</h2>
+          <p id="inspDesc" class="text-muted small mb-3"></p>
+
+          <div class="mb-3">
+            <div class="eyebrow-mono mb-2">Configuration / Extrait</div>
+            <pre id="inspCode" class="lab-code"></pre>
+          </div>
+
+          <div class="mb-3">
+            <div class="eyebrow-mono mb-2">Mesures de sécurité &amp; Ports</div>
+            <div id="inspSec" class="d-flex flex-wrap gap-1"></div>
+          </div>
+
+          <div>
+            <div class="eyebrow-mono mb-2">AC BUT R&amp;T associés</div>
+            <div id="inspAc" class="d-flex flex-wrap gap-1"></div>
+          </div>
+        </div>
+
+        <div class="pt-3 border-top d-flex justify-content-between align-items-center" style="border-color: var(--border) !important;">
+          <a href="competences.html" class="text-primary text-decoration-none small fw-semibold">Voir ces AC en détail →</a>
+          <a href="projets.html" class="text-muted text-decoration-none small">Projets liés</a>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer text-center">
+    <div class="container">
+      <p class="mb-0 text-muted">© <span id="year"></span> Noa Jodry — Architecture &amp; Lab Interactif · <a href="mentions_legales.html">Mentions légales</a></p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="assets/js/main.js?v=12"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const NODES = {
+        server: {
+          badge: "HÔTE PRINCIPAL",
+          ip: "10.10.20.10/24",
+          title: "ThinkPad Server (Homelab Linux)",
+          desc: "Lenovo ThinkPad reconditionné en serveur headless 24/7 sous Linux Mint Server. Il héberge mes services isolés dans des conteneurs Docker supervisés par Portainer.",
+          code: "docker compose up -d\n# Services : portainer, postgres, n8n, wireguard\nsystemctl status docker --no-pager",
+          sec: ["SSH Ed25519 uniquement", "Root login désactivé", "Isolation réseaux Docker", "Sauvegardes cron"],
+          ac: ["AC11.04 Linux", "AC21.04 Virtualisation", "AC24.02 Durcissement"]
+        },
+        wan: {
+          badge: "PÉRIMÈTRE",
+          ip: "WAN -> DMZ",
+          title: "Pare-feu UFW & Fail2ban",
+          desc: "Filtrage strict en entrée (politique deny par défaut). Seuls les ports strictement nécessaires sont exposés et toute tentative de brute-force est bannie automatiquement.",
+          code: "ufw default deny incoming\nufw allow 443/tcp\nufw allow 51820/udp\nfail2ban-client status sshd",
+          sec: ["Default Deny Incoming", "Ban auto Fail2ban", "Logs surveillés", "TLS 1.3"],
+          ac: ["AC24.01 Sécurisation périmètre", "AC24.03 Pare-feu", "AC25.01 Audit"]
+        },
+        vpn: {
+          badge: "ACCÈS DISTANT",
+          ip: "10.8.0.1/24 (wg0)",
+          title: "Tunnel VPN WireGuard",
+          desc: "Point d'accès chiffré pour administrer le serveur, Portainer et les bases de données à distance depuis l'IUT ou en déplacement sans exposer les ports d'administration sur Internet.",
+          code: "[Interface]\nAddress = 10.8.0.1/24\nListenPort = 51820\n# Chiffrement ChaCha20-Poly1305",
+          sec: ["UDP :51820", "Clés asymétriques Curve25519", "Zéro port admin exposé"],
+          ac: ["AC22.03 VPN & Tunnels", "AC24.04 Chiffrement"]
+        },
+        web: {
+          badge: "APPLICATION",
+          ip: "Docker net: app_net",
+          title: "Nos Escapades · Flask & PostgreSQL",
+          desc: "Application web full-stack auto-hébergée (carnet de voyages interactif) adossée à une base relationnelle PostgreSQL / Supabase sur un réseau Docker interne dédié.",
+          code: "services:\n  db:\n    image: postgres:16-alpine\n    networks: [internal_db]",
+          sec: ["Réseau interne sans exposition BDD", "Variables .env isolées", "HTTPS Reverse Proxy"],
+          ac: ["AC13.04 Web & BDD", "AC23.02 Applications réseau", "AC23.04 Persistance"]
+        },
+        n8n: {
+          badge: "NETDEVOPS",
+          ip: "Docker net: auto_net",
+          title: "Pipeline Veille Cyber n8n",
+          desc: "Automatisation de la veille sécurité : récupération périodique des flux RSS CERT-FR et CVE critiques, filtrage JSON et envoi d'alertes structurées sur Discord.",
+          code: "Cron (6h) -> RSS CERT-FR -> Filtre Score CVSS\n  -> Webhook Discord (#veille-cyber)",
+          sec: ["Webhooks authentifiés", "Conteneur non-root", "Veille ANSSI / CERT-FR"],
+          ac: ["AC23.01 Automatisation", "AC25.02 Veille & Alerting"]
+        },
+        cisco: {
+          badge: "LAB R&T",
+          ip: "VLAN 10 / 20 / 30",
+          title: "Core Cisco (OSPF/VLAN) & IPBX Asterisk",
+          desc: "Architectures d'entreprise déployées en TP et SAÉ : segmentation VLAN 802.1Q, routage dynamique OSPF/eBGP, redondance HSRP, ACL et téléphonie IP Asterisk (SIP/TFTP).",
+          code: "router ospf 1\n network 10.10.0.0 0.0.255.255 area 0\n passive-interface default\n! Asterisk SIP/RTP + Provisioning TFTP",
+          sec: ["Segmentation VLAN", "ACL étendues", "Port-Security", "HSRP redondant"],
+          ac: ["AC21.01 Routage avancé", "AC21.02 Switching", "AC22.04 VoIP Asterisk"]
+        }
+      };
+
+      const nodeBtns = document.querySelectorAll(".lab-node");
+      const flowBtns = document.querySelectorAll(".flow-btn");
+      const allLinks = document.querySelectorAll(".lab-link");
+      const flowCaption = document.getElementById("flowCaption");
+
+      function selectNode(id) {
+        const data = NODES[id];
+        if (!data) return;
+        nodeBtns.forEach((b) => b.classList.toggle("selected", b.dataset.node === id));
+        document.getElementById("inspBadge").textContent = data.badge;
+        document.getElementById("inspIp").textContent = data.ip;
+        document.getElementById("inspTitle").textContent = data.title;
+        document.getElementById("inspDesc").textContent = data.desc;
+        document.getElementById("inspCode").textContent = data.code;
+        document.getElementById("inspSec").innerHTML = data.sec.map((s) => `<span class="skill-tag">${s}</span>`).join("");
+        document.getElementById("inspAc").innerHTML = data.ac.map((a) => `<span class="ac-code ac-code-but2">${a}</span>`).join("");
+      }
+
+      nodeBtns.forEach((btn) => btn.addEventListener("click", () => selectNode(btn.dataset.node)));
+      selectNode("server");
+
+      const FLOWS = {
+        https: { label: "Flux Web HTTPS : WAN -> UFW -> ThinkPad -> Nos Escapades", links: ["link-wan-srv", "link-srv-web"], focus: "web" },
+        vpn: { label: "Flux Admin chiffré : WAN -> WireGuard -> ThinkPad -> Lab Cisco", links: ["link-wan-vpn", "link-vpn-srv", "link-srv-net"], focus: "vpn" },
+        cyber: { label: "Flux Veille Cyber : CERT-FR -> UFW -> ThinkPad -> n8n Discord", links: ["link-wan-srv", "link-srv-n8n"], focus: "n8n" }
+      };
+
+      flowBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const f = FLOWS[btn.dataset.flow];
+          if (!f) return;
+          flowBtns.forEach((b) => b.classList.replace("btn-primary", "btn-outline-light"));
+          btn.classList.replace("btn-outline-light", "btn-primary");
+          allLinks.forEach((l) => l.classList.toggle("active-flow", f.links.includes(l.id)));
+          flowCaption.textContent = f.label;
+          selectNode(f.focus);
+        });
+      });
+    });
+  </script>
+</body>
+</html>
