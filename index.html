@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Noa Jodry — Réseaux &amp; Cybersécurité</title>
+  <title>Noa Jodry — Systèmes, Réseaux &amp; Cybersécurité</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=11">
+  <link rel="stylesheet" href="assets/css/style.css?v=12">
   <link rel="icon" type="image/png" href="assets/favicon.png">
 </head>
 <body>
@@ -20,159 +20,323 @@
         <span class="navbar-toggler-icon"></span>
       </button>
       <div class="collapse navbar-collapse" id="navCollapse">
-        <ul class="navbar-nav align-items-lg-center">
+        <ul class="navbar-nav mx-auto align-items-lg-center">
           <li class="nav-item"><a class="nav-link active" href="index.html">Accueil</a></li>
-          <li class="nav-item"><a class="nav-link" href="cv.html">CV</a></li>
-          <li class="nav-item"><a class="nav-link" href="competences.html">Compétences</a></li>
+          <li class="nav-item"><a class="nav-link" href="lab.html">Lab Interactif</a></li>
           <li class="nav-item"><a class="nav-link" href="projets.html">Projets</a></li>
+          <li class="nav-item"><a class="nav-link" href="competences.html">Compétences &amp; AC</a></li>
+          <li class="nav-item"><a class="nav-link" href="cv.html">CV</a></li>
         </ul>
+        <div class="d-flex gap-2 mt-2 mt-lg-0">
+          <a class="btn btn-outline-light btn-sm px-3" href="https://github.com/Nowaaa7" target="_blank" rel="noopener">
+            <i class="bi bi-github me-1"></i> GitHub
+          </a>
+          <a class="btn btn-primary btn-sm px-3" href="https://www.linkedin.com/in/noa-jodry-8a71953a7/" target="_blank" rel="noopener">
+            <i class="bi bi-linkedin me-1"></i> LinkedIn
+          </a>
+        </div>
       </div>
     </div>
   </nav>
 
-  <main class="editorial-stage">
-    <article class="editorial-sheet reveal">
+  <main class="cockpit-shell">
+    <div class="bento-grid">
 
-      <!-- En-tête identitaire épuré -->
-      <header class="max-header">
-        <div class="max-identity">
-          <img src="assets/img/profile.png" alt="Noa Jodry" class="max-avatar">
-          <div>
-            <h1 class="max-name">Noa Jodry</h1>
-            <p class="max-role">BUT 2 Réseaux &amp; Télécoms · Cybersécurité · IUT de Béthune</p>
+      <!-- HERO PRINCIPAL (7 colonnes) -->
+      <section class="bento-card bento-pad-lg span-7 reveal d-flex flex-column justify-content-between">
+        <div>
+          <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+            <div class="d-flex align-items-center gap-3">
+              <img src="assets/img/profile.png" alt="Noa Jodry" class="hero-avatar-sm">
+              <div>
+                <div class="fw-bold">Noa Jodry</div>
+                <div class="text-muted small">IUT de Béthune · BUT 2 R&amp;T</div>
+              </div>
+            </div>
+            <div class="status-pill">
+              <span class="pulse-dot"></span> Parcours Cybersécurité
+            </div>
+          </div>
+
+          <h1 class="hero-display name-gradient mb-3">
+            Réseaux, Systèmes<br>&amp; Cybersécurité.
+          </h1>
+
+          <p class="text-muted mb-4" style="max-width: 580px; font-size: 0.98rem;">
+            J'administre et sécurise des infrastructures réseau de bout en bout. Entre mon BUT R&amp;T parcours Cybersécurité et mon serveur Homelab Linux/Docker qui tourne 24/7, je transforme la théorie en systèmes concrets.
+          </p>
+        </div>
+
+        <div class="d-flex flex-wrap gap-2 pt-2">
+          <a href="lab.html" class="btn btn-primary px-4 py-2">
+            <i class="bi bi-diagram-3 me-1"></i> Explorer le Lab Interactif
+          </a>
+          <a href="competences.html" class="btn btn-outline-light px-3 py-2">
+            41 Apprentissages Critiques
+          </a>
+          <a href="assets/CV_Noa_Jodry_2026.pdf" target="_blank" class="btn btn-outline-light px-3 py-2">
+            <i class="bi bi-file-earmark-pdf me-1"></i> CV PDF
+          </a>
+        </div>
+      </section>
+
+      <!-- CARTE LIVE HOMELAB MONITOR (5 colonnes) -->
+      <aside class="bento-card bento-pad span-5 reveal d-flex flex-column justify-content-between gap-3">
+        <div>
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <span class="eyebrow-mono"><span class="pulse-dot pulse-green"></span> LIVE HOMELAB · THINKPAD</span>
+            <span class="mono small">24/7</span>
+          </div>
+
+          <div class="d-flex flex-column gap-2 mb-3">
+            <div class="homelab-service-row">
+              <span><i class="bi bi-box-seam text-primary me-2"></i>portainer-ce</span>
+              <span class="mono small" style="color: var(--emerald);">UP · :9443</span>
+            </div>
+            <div class="homelab-service-row">
+              <span><i class="bi bi-database text-primary me-2"></i>postgres-escapades</span>
+              <span class="mono small" style="color: var(--emerald);">UP · :5432</span>
+            </div>
+            <div class="homelab-service-row">
+              <span><i class="bi bi-robot text-primary me-2"></i>n8n-certfr-bot</span>
+              <span class="mono small" style="color: var(--emerald);">UP · :5678</span>
+            </div>
+            <div class="homelab-service-row">
+              <span><i class="bi bi-shield-lock text-primary me-2"></i>wireguard-vpn</span>
+              <span class="mono small" style="color: var(--emerald);">UP · wg0</span>
+            </div>
+          </div>
+
+          <div class="row g-3 mb-2">
+            <div class="col-6">
+              <div class="d-flex justify-content-between small mb-1">
+                <span class="text-muted">CPU</span>
+                <span id="hlCpuVal" class="mono">14%</span>
+              </div>
+              <div class="metric-bar-track"><div id="hlCpuBar" class="metric-bar-fill" style="width: 14%;"></div></div>
+            </div>
+            <div class="col-6">
+              <div class="d-flex justify-content-between small mb-1">
+                <span class="text-muted">RAM</span>
+                <span id="hlRamVal" class="mono">42%</span>
+              </div>
+              <div class="metric-bar-track"><div id="hlRamBar" class="metric-bar-fill" style="width: 42%;"></div></div>
+            </div>
           </div>
         </div>
-      </header>
 
-      <!-- Bio courte et directe -->
-      <p class="max-intro">
-        Je conçois, administre et sécurise des infrastructures réseau <span class="serif-italic">de bout en bout</span>.
-        <span class="muted">
-          Entre mon cursus cybersécurité et mon Homelab Linux/Docker qui tourne 24/7, j'aime comprendre ce qui se passe sous le capot — du paquet Ethernet jusqu'aux microservices conteneurisés.
-        </span>
-      </p>
+        <div id="hlLiveLog" class="live-log-box">[boot] Initialisation de la télémétrie Homelab...</div>
+      </aside>
 
-      <!-- Liens essentiels -->
-      <div class="max-links-row">
-        <a href="competences.html" class="max-pill-link primary">41 Apprentissages Critiques <i class="bi bi-arrow-right"></i></a>
-        <a href="cv.html" class="max-pill-link">Parcours &amp; CV</a>
-        <a href="https://github.com/Nowaaa7" target="_blank" rel="noopener" class="max-pill-link"><i class="bi bi-github"></i> GitHub</a>
-        <a href="https://www.linkedin.com/in/noa-jodry-8a71953a7/" target="_blank" rel="noopener" class="max-pill-link"><i class="bi bi-linkedin"></i> LinkedIn</a>
-        <a href="mailto:noajodry7@gmail.com" class="max-pill-link"><i class="bi bi-envelope"></i> Contact</a>
-      </div>
+      <!-- TERMINAL CLI INTERACTIF (7 colonnes) -->
+      <section class="bento-card span-7 reveal">
+        <div class="cli-shell">
+          <div class="cli-header">
+            <div class="cli-dots">
+              <span class="cli-dot r"></span>
+              <span class="cli-dot y"></span>
+              <span class="cli-dot g"></span>
+            </div>
+            <span class="mono small text-muted">noa@homelab — shell interactif (Tab / ↑↓)</span>
+            <span class="eyebrow-mono">CLI</span>
+          </div>
 
-      <!-- Section 1 : Projets sélectionnés -->
-      <section class="max-section">
-        <div class="max-section-head">
-          <h2 class="max-label">Projets &amp; Homelab</h2>
-          <a href="projets.html" class="max-more-link">Tout voir →</a>
+          <div id="cliOutput" class="cli-body" aria-live="polite"></div>
+
+          <div class="cli-input-row">
+            <span class="cli-prompt mono small">noa@homelab:~$</span>
+            <input id="cliInput" class="cli-input" type="text" placeholder="Tape 'help', 'whoami', 'nmap', 'homelab'..." autocomplete="off" spellcheck="false" />
+          </div>
+
+          <div class="cli-chips">
+            <button type="button" class="cli-chip" data-cmd="help">help</button>
+            <button type="button" class="cli-chip" data-cmd="whoami">whoami</button>
+            <button type="button" class="cli-chip" data-cmd="homelab">homelab</button>
+            <button type="button" class="cli-chip" data-cmd="nmap">nmap</button>
+            <button type="button" class="cli-chip" data-cmd="skills">skills</button>
+            <button type="button" class="cli-chip" data-cmd="projects">projects</button>
+            <button type="button" class="cli-chip" data-cmd="clear">clear</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- CHIFFRES CLÉS & STACK TECHNIQUE (5 colonnes) -->
+      <section class="bento-card bento-pad span-5 reveal d-flex flex-column justify-content-between gap-3">
+        <div>
+          <span class="eyebrow-mono mb-2">Vue d'ensemble</span>
+          <h2 class="h4 fw-bold mb-3">Indicateurs &amp; Stack</h2>
+
+          <div class="row g-2 mb-4">
+            <div class="col-4">
+              <div class="stat-tile">
+                <div class="stat-value accent" data-count-to="41">41</div>
+                <div class="text-muted small">AC suivis</div>
+              </div>
+            </div>
+            <div class="col-4">
+              <div class="stat-tile">
+                <div class="stat-value" data-count-to="5">5</div>
+                <div class="text-muted small">Pôles R&amp;T</div>
+              </div>
+            </div>
+            <div class="col-4">
+              <div class="stat-tile">
+                <div class="stat-value" data-count-to="3">3</div>
+                <div class="text-muted small">Certifs Cisco</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="d-flex flex-wrap gap-1">
+            <span class="skill-tag">Cisco IOS</span>
+            <span class="skill-tag">OSPF / BGP</span>
+            <span class="skill-tag">Linux CLI</span>
+            <span class="skill-tag">Active Directory</span>
+            <span class="skill-tag">Docker</span>
+            <span class="skill-tag">VMware ESXi</span>
+            <span class="skill-tag">WireGuard</span>
+            <span class="skill-tag">Python &amp; Flask</span>
+            <span class="skill-tag">PostgreSQL</span>
+            <span class="skill-tag">n8n</span>
+            <span class="skill-tag">Wireshark</span>
+            <span class="skill-tag">Asterisk VoIP</span>
+          </div>
         </div>
 
-        <div class="max-list">
-          <a href="projets.html" class="max-row">
-            <div class="max-row-main">
-              <span class="max-row-title">Homelab ThinkPad Server</span>
-              <span class="max-row-desc">Linux Mint headless, Docker Compose, Portainer, UFW, Fail2ban &amp; WireGuard</span>
+        <div class="d-flex justify-content-between align-items-center pt-3 border-top" style="border-color: var(--border) !important;">
+          <div class="d-flex gap-2">
+            <a class="social-btn" href="https://github.com/Nowaaa7" target="_blank" rel="noopener" aria-label="GitHub"><i class="bi bi-github"></i></a>
+            <a class="social-btn" href="https://www.linkedin.com/in/noa-jodry-8a71953a7/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+            <a class="social-btn" href="mailto:noajodry7@gmail.com" aria-label="Email"><i class="bi bi-envelope"></i></a>
+          </div>
+          <a href="cv.html" class="text-primary text-decoration-none small fw-semibold">Parcours complet →</a>
+        </div>
+      </section>
+
+      <!-- 3 PROJETS VEDETTES EN BENTO (4 + 4 + 4 colonnes) -->
+      <article class="bento-card bento-pad bento-lift span-4 reveal d-flex flex-column justify-content-between">
+        <div>
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <span class="eyebrow-mono">Infra · 2026</span>
+            <i class="bi bi-hdd-rack text-primary fs-5"></i>
+          </div>
+          <h3 class="h5 fw-bold mb-2">Homelab ThinkPad Server</h3>
+          <p class="text-muted small mb-3">
+            Serveur Linux headless 24/7 durci (SSH Ed25519, UFW, Fail2ban), orchestration Docker Compose, supervision Portainer et accès VPN WireGuard.
+          </p>
+        </div>
+        <div class="d-flex justify-content-between align-items-center pt-2">
+          <span class="mono small text-muted">Docker · UFW · Linux</span>
+          <a href="lab.html" class="text-primary text-decoration-none small fw-semibold">Inspecter →</a>
+        </div>
+      </article>
+
+      <article class="bento-card bento-pad bento-lift span-4 reveal d-flex flex-column justify-content-between">
+        <div>
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <span class="eyebrow-mono">Full-Stack · 2026</span>
+            <i class="bi bi-map text-primary fs-5"></i>
+          </div>
+          <h3 class="h5 fw-bold mb-2">Nos Escapades</h3>
+          <p class="text-muted small mb-3">
+            Carnet de voyages interactif auto-hébergé avec interface responsive et persistance des données sur PostgreSQL / Supabase.
+          </p>
+        </div>
+        <div class="d-flex justify-content-between align-items-center pt-2">
+          <span class="mono small text-muted">Web · PostgreSQL</span>
+          <a href="projets.html" class="text-primary text-decoration-none small fw-semibold">Détails →</a>
+        </div>
+      </article>
+
+      <article class="bento-card bento-pad bento-lift span-4 reveal d-flex flex-column justify-content-between">
+        <div>
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <span class="eyebrow-mono">NetDevOps &amp; VoIP</span>
+            <i class="bi bi-broadcast text-primary fs-5"></i>
+          </div>
+          <h3 class="h5 fw-bold mb-2">Veille Cyber n8n &amp; Asterisk</h3>
+          <p class="text-muted small mb-3">
+            Workflows n8n de curation CERT-FR/CVE vers Discord et déploiement d'un IPBX Asterisk SIP/RTP sous Linux Alpine avec provisioning TFTP.
+          </p>
+        </div>
+        <div class="d-flex justify-content-between align-items-center pt-2">
+          <span class="mono small text-muted">n8n · SIP · API</span>
+          <a href="projets.html" class="text-primary text-decoration-none small fw-semibold">Tous les projets →</a>
+        </div>
+      </article>
+
+      <!-- LES 5 PÔLES DE COMPÉTENCES BUT R&T (12 colonnes) -->
+      <section class="span-12 reveal mt-2">
+        <div class="d-flex flex-wrap justify-content-between align-items-end mb-3 gap-2">
+          <div>
+            <span class="eyebrow-mono">Référentiel National BUT R&amp;T</span>
+            <h2 class="h4 fw-bold mb-0 mt-1">Mes 5 Pôles de Compétences</h2>
+          </div>
+          <a href="competences.html" class="text-primary text-decoration-none small fw-semibold">
+            Ouvrir la démarche réflexive BUT 1 &amp; 2 →
+          </a>
+        </div>
+
+        <div class="poles-strip">
+          <a href="competences.html" class="bento-card bento-lift pole-mini-card">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <div class="pole-icon"><i class="bi bi-hdd-network"></i></div>
+              <span class="mono small text-muted">12 AC</span>
             </div>
-            <span class="row-meta">INFRA · 2026</span>
+            <h3 class="h6 fw-bold mb-1">Administrer</h3>
+            <p class="text-muted small mb-0">VLAN, STP, OSPF/BGP, Active Directory, ESXi &amp; Docker.</p>
           </a>
 
-          <a href="projets.html" class="max-row">
-            <div class="max-row-main">
-              <span class="max-row-title">Nos Escapades</span>
-              <span class="max-row-desc">Application web full-stack auto-hébergée avec PostgreSQL &amp; Supabase</span>
+          <a href="competences.html" class="bento-card bento-lift pole-mini-card">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <div class="pole-icon"><i class="bi bi-broadcast-pin"></i></div>
+              <span class="mono small text-muted">10 AC</span>
             </div>
-            <span class="row-meta">WEB · 2026</span>
+            <h3 class="h6 fw-bold mb-1">Connecter</h3>
+            <p class="text-muted small mb-0">Fibre GPON, analyse spectrale, VPN IPsec/WireGuard &amp; VoIP.</p>
           </a>
 
-          <a href="projets.html" class="max-row">
-            <div class="max-row-main">
-              <span class="max-row-title">Veille Cyber Automatisée</span>
-              <span class="max-row-desc">Workflows n8n, flux CERT-FR / CVE critiques &amp; alertes Bot Discord</span>
+          <a href="competences.html" class="bento-card bento-lift pole-mini-card">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <div class="pole-icon"><i class="bi bi-terminal"></i></div>
+              <span class="mono small text-muted">11 AC</span>
             </div>
-            <span class="row-meta">NETDEVOPS</span>
+            <h3 class="h6 fw-bold mb-1">Programmer</h3>
+            <p class="text-muted small mb-0">Python, Flask, Bash, PowerShell, PostgreSQL &amp; n8n.</p>
           </a>
 
-          <a href="projets.html" class="max-row">
-            <div class="max-row-main">
-              <span class="max-row-title">IPBX d'Entreprise Asterisk</span>
-              <span class="max-row-desc">Téléphonie VoIP SIP/RTP sous Linux Alpine &amp; provisioning TFTP Cisco</span>
+          <a href="competences.html" class="bento-card bento-lift pole-mini-card">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <div class="pole-icon"><i class="bi bi-shield-lock"></i></div>
+              <span class="mono small text-primary">6 AC</span>
             </div>
-            <span class="row-meta">VOIP · R2.04</span>
+            <h3 class="h6 fw-bold mb-1">Sécuriser</h3>
+            <p class="text-muted small mb-0">Durcissement Linux/Windows, DMZ, PKI &amp; guides ANSSI.</p>
+          </a>
+
+          <a href="competences.html" class="bento-card bento-lift pole-mini-card">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <div class="pole-icon"><i class="bi bi-eye"></i></div>
+              <span class="mono small text-primary">2 AC</span>
+            </div>
+            <h3 class="h6 fw-bold mb-1">Surveiller</h3>
+            <p class="text-muted small mb-0">Audits Nmap/Gobuster, Wireshark, ClamAV &amp; CERT-FR.</p>
           </a>
         </div>
       </section>
 
-      <!-- Section 2 : Les 5 Pôles du référentiel -->
-      <section class="max-section">
-        <div class="max-section-head">
-          <h2 class="max-label">Référentiel BUT R&amp;T (BUT1 → BUT2)</h2>
-          <a href="competences.html" class="max-more-link">Analyse réflexive →</a>
-        </div>
-
-        <div class="max-list">
-          <a href="competences.html" class="max-row">
-            <div class="max-row-main">
-              <span class="max-row-title">01 · Administrer</span>
-              <span class="max-row-desc">VLANs, STP, OSPF/BGP, HSRP, Active Directory, VMware ESXi &amp; Docker</span>
-            </div>
-            <span class="row-meta">12 AC</span>
-          </a>
-
-          <a href="competences.html" class="max-row">
-            <div class="max-row-main">
-              <span class="max-row-title">02 · Connecter</span>
-              <span class="max-row-desc">Fibre optique GPON, analyse spectrale, VPN IPsec/WireGuard &amp; Asterisk</span>
-            </div>
-            <span class="row-meta">10 AC</span>
-          </a>
-
-          <a href="competences.html" class="max-row">
-            <div class="max-row-main">
-              <span class="max-row-title">03 · Programmer</span>
-              <span class="max-row-desc">Python, Flask, Bash, PowerShell, sockets TCP, PostgreSQL &amp; n8n</span>
-            </div>
-            <span class="row-meta">11 AC</span>
-          </a>
-
-          <a href="competences.html" class="max-row">
-            <div class="max-row-main">
-              <span class="max-row-title">04 · Sécuriser un SI</span>
-              <span class="max-row-desc">Durcissement Linux/Windows, pare-feu stateful, DMZ, PKI &amp; ANSSI</span>
-            </div>
-            <span class="row-meta">6 AC · CYBER</span>
-          </a>
-
-          <a href="competences.html" class="max-row">
-            <div class="max-row-main">
-              <span class="max-row-title">05 · Surveiller un SI</span>
-              <span class="max-row-desc">Nmap, Gobuster, Wireshark, ClamAV &amp; veille CERT-FR</span>
-            </div>
-            <span class="row-meta">2 AC · CYBER</span>
-          </a>
-        </div>
-      </section>
-
-      <!-- Ligne de statut discrète -->
-      <div class="max-status-line">
-        <span><span class="text-primary">●</span> noa@homelab-thinkpad</span>
-        <span>3 certifs Cisco · 41 AC suivis</span>
-      </div>
-
-      <!-- Footer minimaliste intégré -->
-      <footer class="max-footer-inline">
-        <span>© <span id="year"></span> Noa Jodry</span>
-        <div class="d-flex gap-3">
-          <a href="assets/CV_Noa_Jodry_2026.pdf" target="_blank">CV PDF</a>
-          <a href="mentions_legales.html">Mentions légales</a>
-        </div>
-      </footer>
-
-    </article>
+    </div>
   </main>
+
+  <footer class="site-footer text-center">
+    <div class="container">
+      <p class="mb-0 text-muted">© <span id="year"></span> Noa Jodry — Portfolio BUT R&amp;T (Cybersécurité) · <a href="mentions_legales.html">Mentions légales</a></p>
+    </div>
+  </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-  <script src="assets/js/main.js?v=11"></script>
+  <script src="assets/js/main.js?v=12"></script>
+  <script src="assets/js/terminal-cli.js?v=12"></script>
 </body>
 </html>

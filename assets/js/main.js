@@ -1,5 +1,5 @@
 (function () {
-  const saved = localStorage.getItem("portfolioTheme") || "dark";
+  const saved = localStorage.getItem("portfolioThemeCrimson") || "dark";
   document.documentElement.setAttribute("data-theme", saved);
 })();
 
@@ -7,11 +7,21 @@ document.addEventListener("DOMContentLoaded", () => {
   const yearSpan = document.getElementById("year");
   if (yearSpan) yearSpan.textContent = new Date().getFullYear();
 
+  // Animations d'apparition (.reveal)
   const revealObserver = new IntersectionObserver(
     (entries) => entries.forEach((e) => { if (e.isIntersecting) e.target.classList.add("active"); }),
-    { threshold: 0.05 }
+    { threshold: 0.06 }
   );
   document.querySelectorAll(".reveal").forEach((el) => revealObserver.observe(el));
+
+  // Reflet spotlight carmin sur les cartes Bento
+  document.querySelectorAll(".bento-card").forEach((card) => {
+    card.addEventListener("mousemove", (e) => {
+      const r = card.getBoundingClientRect();
+      card.style.setProperty("--mx", `${e.clientX - r.left}px`);
+      card.style.setProperty("--my", `${e.clientY - r.top}px`);
+    });
+  });
 
   // Switcher BUT1 / BUT2 (competences.html)
   const btnBut1 = document.getElementById("btnLevelBut1");
@@ -61,7 +71,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const replace = () => {
       const box = document.createElement("div");
       box.className = "p-3 text-muted small d-flex align-items-center justify-content-center gap-2";
-      box.style.cssText = "background: var(--surface-bg); border: 1px dashed var(--border-strong); border-radius: 12px; min-height: 84px;";
+      box.style.cssText = "background: var(--surface-soft); border: 1px dashed var(--border-strong); border-radius: 12px; min-height: 84px;";
       box.innerHTML = '<i class="bi bi-hourglass-split text-primary"></i> <span>Capture technique BUT 2 en cours d’intégration</span>';
       img.replaceWith(box);
     };
@@ -89,6 +99,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
   initLiquidGlassTracks();
   initFloatingStudioBar();
+  initLiveHomelabTelemetry();
+  initAnimatedCounters();
   ensureThreeAndInitTerrain();
 });
 
@@ -101,6 +113,58 @@ function ensureThreeAndInitTerrain() {
   script.src = "https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js";
   script.onload = () => initAtmosphericTerrain3D();
   document.head.appendChild(script);
+}
+
+/* ================= COMPTEURS ANIMÉS ================= */
+function initAnimatedCounters() {
+  document.querySelectorAll("[data-count-to]").forEach((el) => {
+    const target = parseFloat(el.getAttribute("data-count-to"));
+    const suffix = el.getAttribute("data-suffix") || "";
+    const decimals = el.getAttribute("data-decimals") ? parseInt(el.getAttribute("data-decimals"), 10) : 0;
+    const duration = 900;
+    const start = performance.now();
+
+    function tick(now) {
+      const p = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = (target * eased).toFixed(decimals) + suffix;
+      if (p < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  });
+}
+
+/* ================= TÉLÉMÉTRIE HOMELAB LIVE ================= */
+function initLiveHomelabTelemetry() {
+  const cpuVal = document.getElementById("hlCpuVal");
+  const cpuBar = document.getElementById("hlCpuBar");
+  const ramVal = document.getElementById("hlRamVal");
+  const ramBar = document.getElementById("hlRamBar");
+  const logLine = document.getElementById("hlLiveLog");
+  if (!cpuVal || !ramVal || !logLine) return;
+
+  const logs = [
+    "[n8n] Flux CERT-FR synchronisé — 0 CVE critique non traitée",
+    "[ufw] Tentative SSH bloquée (port 22) -> Fail2ban jail active",
+    "[docker] postgres-escapades healthy (latence 1.8 ms)",
+    "[wireguard] Handshake wg0 valide — chiffrement ChaCha20",
+    "[portainer] 4 conteneurs actifs · charge moyenne 0.19"
+  ];
+  let idx = 0;
+
+  const update = () => {
+    const cpu = Math.floor(11 + Math.random() * 14);
+    const ram = Math.floor(38 + Math.random() * 9);
+    cpuVal.textContent = `${cpu}%`;
+    if (cpuBar) cpuBar.style.width = `${cpu}%`;
+    ramVal.textContent = `${ram}%`;
+    if (ramBar) ramBar.style.width = `${ram}%`;
+    logLine.textContent = logs[idx % logs.length];
+    idx++;
+  };
+
+  update();
+  setInterval(update, 3200);
 }
 
 /* ================= BULLES LIQUID GLASS ================= */
@@ -150,7 +214,7 @@ function initLiquidGlassTracks() {
   });
 }
 
-/* ================= BARRE FLOTTANTE MINIMALISTE ================= */
+/* ================= BARRE FLOTTANTE STUDIO ================= */
 function initFloatingStudioBar() {
   if (document.querySelector(".splat-floating-bar")) return;
 
@@ -185,7 +249,7 @@ function initFloatingStudioBar() {
   themeBtn.addEventListener("click", () => {
     const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
     document.documentElement.setAttribute("data-theme", next);
-    localStorage.setItem("portfolioTheme", next);
+    localStorage.setItem("portfolioThemeCrimson", next);
     updateThemeBtn();
     window.dispatchEvent(new CustomEvent("themechange", { detail: { theme: next } }));
   });
@@ -194,7 +258,7 @@ function initFloatingStudioBar() {
     const active = document.body.classList.toggle("canvas-explore");
     exploreBtn.classList.toggle("active", active);
     exploreBtn.innerHTML = active
-      ? '<i class="bi bi-eye"></i><span>Afficher le texte</span>'
+      ? '<i class="bi bi-eye"></i><span>Afficher le site</span>'
       : '<i class="bi bi-arrows-move"></i><span>Vue 3D</span>';
   });
 
@@ -206,7 +270,7 @@ function initFloatingStudioBar() {
   });
 }
 
-/* ================= PAYSAGE 3D LISSE & ATMOSPHÉRIQUE (GLSL) ================= */
+/* ================= PAYSAGE 3D MONTAGNEUX CRIMSON OBSIDIAN (GLSL) ================= */
 function initAtmosphericTerrain3D() {
   if (document.getElementById("splatPaintCanvas")) return;
 
@@ -224,28 +288,28 @@ function initAtmosphericTerrain3D() {
 
   const PALETTES = {
     dark: {
-      skyTop: new THREE.Color(0x04070e),
-      skyHorizon: new THREE.Color(0x111c33),
-      glow: new THREE.Color(0x38bdf8),
-      valley: new THREE.Color(0x050912),
-      slope: new THREE.Color(0x0f1a2e),
-      peak: new THREE.Color(0x1f3354),
-      rim: new THREE.Color(0x7dd3fc),
-      contour: new THREE.Color(0x7dd3fc),
-      contourAlpha: 0.22,
-      particle: new THREE.Color(0xbae6fd)
+      skyTop: new THREE.Color(0x050408),
+      skyHorizon: new THREE.Color(0x260916),
+      glow: new THREE.Color(0xe11d48),
+      valley: new THREE.Color(0x07050a),
+      slope: new THREE.Color(0x160c14),
+      peak: new THREE.Color(0x361222),
+      rim: new THREE.Color(0xfb7185),
+      contour: new THREE.Color(0xf43f5e),
+      contourAlpha: 0.26,
+      particle: new THREE.Color(0xfda4af)
     },
     light: {
-      skyTop: new THREE.Color(0xc2d5e8),
-      skyHorizon: new THREE.Color(0xf4f0e8),
-      glow: new THREE.Color(0xfff9ec),
-      valley: new THREE.Color(0xd5dde5),
-      slope: new THREE.Color(0x9fb0c1),
-      peak: new THREE.Color(0x6c8299),
+      skyTop: new THREE.Color(0xdfd5dc),
+      skyHorizon: new THREE.Color(0xf9f2f4),
+      glow: new THREE.Color(0xfecdd3),
+      valley: new THREE.Color(0xdad0d6),
+      slope: new THREE.Color(0xb8a6b0),
+      peak: new THREE.Color(0x7c6371),
       rim: new THREE.Color(0xffffff),
-      contour: new THREE.Color(0x1e3a5f),
-      contourAlpha: 0.14,
-      particle: new THREE.Color(0xffffff)
+      contour: new THREE.Color(0x9f1239),
+      contourAlpha: 0.16,
+      particle: new THREE.Color(0xe11d48)
     }
   };
 
@@ -257,7 +321,7 @@ function initAtmosphericTerrain3D() {
 
   const sharedUniforms = {
     uTime: { value: 0 },
-    uLightDir: { value: new THREE.Vector3(-0.32, 0.34, -0.88).normalize() },
+    uLightDir: { value: new THREE.Vector3(-0.3, 0.32, -0.89).normalize() },
     uSkyTop: { value: initial.skyTop.clone() },
     uSkyHorizon: { value: initial.skyHorizon.clone() },
     uGlowColor: { value: initial.glow.clone() },
@@ -270,7 +334,6 @@ function initAtmosphericTerrain3D() {
     uContours: { value: targetContours }
   };
 
-  // 1. Dôme céleste dégradé + halo atmosphérique à l'horizon
   const skyGeo = new THREE.SphereGeometry(180, 32, 20);
   const skyMat = new THREE.ShaderMaterial({
     side: THREE.BackSide,
@@ -294,8 +357,8 @@ function initAtmosphericTerrain3D() {
         float h = clamp(d.y * 1.45 + 0.08, 0.0, 1.0);
         vec3 col = mix(uSkyHorizon, uSkyTop, pow(h, 0.65));
         float sunAmt = max(dot(d, normalize(uLightDir)), 0.0);
-        col += uGlowColor * pow(sunAmt, 10.0) * 0.28;
-        col += uGlowColor * pow(sunAmt, 42.0) * 0.22;
+        col += uGlowColor * pow(sunAmt, 9.0) * 0.28;
+        col += uGlowColor * pow(sunAmt, 38.0) * 0.22;
         gl_FragColor = vec4(col, 1.0);
       }
     `
@@ -303,7 +366,6 @@ function initAtmosphericTerrain3D() {
   const skyDome = new THREE.Mesh(skyGeo, skyMat);
   scene.add(skyDome);
 
-  // 2. Terrain 3D lisse haute résolution (180x160) calculé sur GPU
   const terrainGeo = new THREE.PlaneGeometry(170, 150, 180, 160);
   terrainGeo.rotateX(-Math.PI / 2);
   terrainGeo.translate(0, 0, -22);
@@ -380,7 +442,6 @@ function initAtmosphericTerrain3D() {
       uniform vec3 uColorContour;
       uniform float uContourAlpha;
       uniform float uContours;
-      uniform float uTime;
 
       varying vec3 vWorldPos;
       varying vec3 vNormal;
@@ -392,7 +453,6 @@ function initAtmosphericTerrain3D() {
         vec3 V = normalize(cameraPosition - vWorldPos);
         float dist = length(cameraPosition - vWorldPos);
 
-        // Éclairage doux + contre-jour sur les arêtes
         float wrap = clamp((dot(N, L) + 0.45) / 1.45, 0.0, 1.0);
         float fresnel = pow(1.0 - max(dot(N, V), 0.0), 3.0);
         float hNorm = clamp((vElevation + 3.6) / 16.5, 0.0, 1.0);
@@ -400,11 +460,8 @@ function initAtmosphericTerrain3D() {
         vec3 col = mix(uColorValley, uColorSlope, smoothstep(0.05, 0.55, hNorm));
         col = mix(col, uColorPeak, smoothstep(0.45, 0.95, hNorm) * (0.55 + 0.45 * wrap));
         col *= (0.62 + 0.52 * wrap);
+        col += uColorRim * fresnel * (0.2 + 0.65 * hNorm) * 0.44;
 
-        // Lueur rasante sur les crêtes
-        col += uColorRim * fresnel * (0.2 + 0.65 * hNorm) * 0.42;
-
-        // Courbes topographiques fines (optionnelles)
         if (uContours > 0.01) {
           float band = abs(fract(vElevation * 0.78) - 0.5);
           float thickness = clamp(0.016 + dist * 0.00055, 0.016, 0.065);
@@ -413,13 +470,12 @@ function initAtmosphericTerrain3D() {
           col = mix(col, uColorContour, line * distFade * uContourAlpha * uContours);
         }
 
-        // Brume de vallée + brouillard atmosphérique vers l'horizon
         float fogDist = 1.0 - exp(-pow(dist * 0.0145, 2.0));
         float valleyMist = exp(-max(vElevation + 2.2, 0.0) * 0.28) * 0.42 * smoothstep(8.0, 52.0, dist);
         float fogFactor = clamp(fogDist + valleyMist, 0.0, 1.0);
 
         float sunAlign = max(dot(-V, L), 0.0);
-        vec3 fogColor = mix(uSkyHorizon, uGlowColor, pow(sunAlign, 6.0) * 0.25);
+        vec3 fogColor = mix(uSkyHorizon, uGlowColor, pow(sunAlign, 6.0) * 0.22);
         col = mix(col, fogColor, fogFactor);
 
         gl_FragColor = vec4(col, 1.0);
@@ -427,11 +483,9 @@ function initAtmosphericTerrain3D() {
     `
   });
 
-  const terrainMesh = new THREE.Mesh(terrainGeo, terrainMat);
-  scene.add(terrainMesh);
+  scene.add(new THREE.Mesh(terrainGeo, terrainMat));
 
-  // 3. Fines particules atmosphériques flottantes
-  const pCount = 260;
+  const pCount = 240;
   const pPos = new Float32Array(pCount * 3);
   for (let i = 0; i < pCount; i++) {
     pPos[i * 3] = (Math.random() - 0.5) * 90;
@@ -454,7 +508,6 @@ function initAtmosphericTerrain3D() {
     targetContours = e.detail.enabled ? 1.0 : 0.0;
   });
 
-  // Parallaxe souris + vol doux au scroll + orbite libre en mode Vue 3D
   let mouseX = 0, mouseY = 0;
   let orbitYaw = 0, orbitPitch = 0;
   let isDragging = false, prevX = 0, prevY = 0;
@@ -493,7 +546,6 @@ function initAtmosphericTerrain3D() {
     const t = clock.getElapsedTime();
     sharedUniforms.uTime.value = t;
 
-    // Transition douce des couleurs lors du switch Clair / Sombre
     const pal = getTargetPalette();
     sharedUniforms.uSkyTop.value.lerp(pal.skyTop, 0.06);
     sharedUniforms.uSkyHorizon.value.lerp(pal.skyHorizon, 0.06);
