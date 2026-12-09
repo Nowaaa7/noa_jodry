@@ -1,5 +1,5 @@
 (function () {
-  const saved = localStorage.getItem("portfolioTheme") || "light";
+  const saved = localStorage.getItem("portfolioTheme") || "dark";
   document.documentElement.setAttribute("data-theme", saved);
 })();
 
@@ -7,7 +7,6 @@ document.addEventListener("DOMContentLoaded", () => {
   const yearSpan = document.getElementById("year");
   if (yearSpan) yearSpan.textContent = new Date().getFullYear();
 
-  // Animations .reveal
   const revealObserver = new IntersectionObserver(
     (entries) => entries.forEach((e) => { if (e.isIntersecting) e.target.classList.add("active"); }),
     { threshold: 0.05 }
@@ -88,22 +87,19 @@ document.addEventListener("DOMContentLoaded", () => {
     document.addEventListener("keydown", (e) => { if (e.key === "Escape" && lightbox.classList.contains("active")) close(); });
   }
 
-  // Bulles Liquid Glass sur la navigation & onglets
   initLiquidGlassTracks();
-
-  // Barre flottante floutée + Paysage 3D Oil Painting (charge Three.js automatiquement si absent)
   initFloatingStudioBar();
-  ensureThreeAndInitPainting();
+  ensureThreeAndInitTerrain();
 });
 
-function ensureThreeAndInitPainting() {
+function ensureThreeAndInitTerrain() {
   if (typeof window.THREE !== "undefined") {
-    initSplatOilLandscape();
+    initAtmosphericTerrain3D();
     return;
   }
   const script = document.createElement("script");
   script.src = "https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js";
-  script.onload = () => initSplatOilLandscape();
+  script.onload = () => initAtmosphericTerrain3D();
   document.head.appendChild(script);
 }
 
@@ -154,30 +150,29 @@ function initLiquidGlassTracks() {
   });
 }
 
-/* ================= FLOATING BLURRED BAR (SPLAT-PAINT) ================= */
+/* ================= BARRE FLOTTANTE MINIMALISTE ================= */
 function initFloatingStudioBar() {
   if (document.querySelector(".splat-floating-bar")) return;
 
+  const contoursOn = localStorage.getItem("terrainContours") !== "off";
   const bar = document.createElement("div");
   bar.className = "splat-floating-bar";
   bar.innerHTML = `
     <button type="button" id="splatThemeBtn" class="splat-bar-btn" title="Mode clair / sombre"></button>
     <span class="splat-bar-sep"></span>
-    <button type="button" id="splatExploreBtn" class="splat-bar-btn" title="Masquer l'interface et explorer la toile 3D">
+    <button type="button" id="splatExploreBtn" class="splat-bar-btn" title="Masquer l'interface et explorer le paysage 3D">
       <i class="bi bi-arrows-move"></i><span>Vue 3D</span>
     </button>
     <span class="splat-bar-sep"></span>
-    <button type="button" id="splatPlyBtn" class="splat-bar-btn" title="Charger un fichier .ply en touches d'huile 3D">
-      <i class="bi bi-palette2"></i><span>.ply</span>
+    <button type="button" id="terrainContourBtn" class="splat-bar-btn ${contoursOn ? "active" : ""}" title="Afficher ou masquer les courbes topographiques">
+      <i class="bi bi-layers"></i><span>Courbes</span>
     </button>
-    <input type="file" id="splatPlyInput" accept=".ply" style="display:none;">
   `;
   document.body.appendChild(bar);
 
   const themeBtn = document.getElementById("splatThemeBtn");
   const exploreBtn = document.getElementById("splatExploreBtn");
-  const plyBtn = document.getElementById("splatPlyBtn");
-  const plyInput = document.getElementById("splatPlyInput");
+  const contourBtn = document.getElementById("terrainContourBtn");
 
   const updateThemeBtn = () => {
     const isDark = document.documentElement.getAttribute("data-theme") === "dark";
@@ -203,16 +198,16 @@ function initFloatingStudioBar() {
       : '<i class="bi bi-arrows-move"></i><span>Vue 3D</span>';
   });
 
-  plyBtn.addEventListener("click", () => plyInput.click());
-  plyInput.addEventListener("change", (e) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    window.dispatchEvent(new CustomEvent("loadplyfile", { detail: { file } }));
+  contourBtn.addEventListener("click", () => {
+    const nextOn = !contourBtn.classList.contains("active");
+    contourBtn.classList.toggle("active", nextOn);
+    localStorage.setItem("terrainContours", nextOn ? "on" : "off");
+    window.dispatchEvent(new CustomEvent("contourtoggle", { detail: { enabled: nextOn } }));
   });
 }
 
-/* ================= PAYSAGE 3D EN TOUCHES D'HUILE (SPLAT-PAINT) ================= */
-function initSplatOilLandscape() {
+/* ================= PAYSAGE 3D LISSE & ATMOSPHÉRIQUE (GLSL) ================= */
+function initAtmosphericTerrain3D() {
   if (document.getElementById("splatPaintCanvas")) return;
 
   const canvas = document.createElement("canvas");
@@ -220,297 +215,246 @@ function initSplatOilLandscape() {
   document.body.prepend(canvas);
 
   const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(50, window.innerWidth / window.innerHeight, 0.1, 140);
-  camera.position.set(0, 3.6, 13.5);
+  const camera = new THREE.PerspectiveCamera(46, window.innerWidth / window.innerHeight, 0.2, 260);
+  camera.position.set(0, 10.5, 30);
 
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false, powerPreference: "high-performance" });
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   renderer.setSize(window.innerWidth, window.innerHeight);
 
-  // Texture procédurale de coup de pinceau à l'huile (poils + bords irréguliers)
-  function createBrushTexture() {
-    const c = document.createElement("canvas");
-    c.width = 128;
-    c.height = 64;
-    const ctx = c.getContext("2d");
-
-    ctx.clearRect(0, 0, 128, 64);
-    for (let i = 0; i < 24; i++) {
-      const y = 10 + (i / 24) * 44;
-      const xStart = 8 + Math.random() * 14;
-      const xEnd = 106 + Math.random() * 16;
-      const thick = 2 + Math.random() * 3.8;
-      const alpha = 0.55 + Math.random() * 0.45;
-      ctx.strokeStyle = `rgba(255, 255, 255, ${alpha})`;
-      ctx.lineWidth = thick;
-      ctx.lineCap = "round";
-      ctx.beginPath();
-      ctx.moveTo(xStart, y + (Math.random() - 0.5) * 3);
-      ctx.quadraticCurveTo(64, y + (Math.random() - 0.5) * 6, xEnd, y + (Math.random() - 0.5) * 3);
-      ctx.stroke();
+  const PALETTES = {
+    dark: {
+      skyTop: new THREE.Color(0x04070e),
+      skyHorizon: new THREE.Color(0x111c33),
+      glow: new THREE.Color(0x38bdf8),
+      valley: new THREE.Color(0x050912),
+      slope: new THREE.Color(0x0f1a2e),
+      peak: new THREE.Color(0x1f3354),
+      rim: new THREE.Color(0x7dd3fc),
+      contour: new THREE.Color(0x7dd3fc),
+      contourAlpha: 0.22,
+      particle: new THREE.Color(0xbae6fd)
+    },
+    light: {
+      skyTop: new THREE.Color(0xc2d5e8),
+      skyHorizon: new THREE.Color(0xf4f0e8),
+      glow: new THREE.Color(0xfff9ec),
+      valley: new THREE.Color(0xd5dde5),
+      slope: new THREE.Color(0x9fb0c1),
+      peak: new THREE.Color(0x6c8299),
+      rim: new THREE.Color(0xffffff),
+      contour: new THREE.Color(0x1e3a5f),
+      contourAlpha: 0.14,
+      particle: new THREE.Color(0xffffff)
     }
+  };
 
-    const tex = new THREE.CanvasTexture(c);
-    tex.needsUpdate = true;
-    return tex;
-  }
+  const getTargetPalette = () =>
+    document.documentElement.getAttribute("data-theme") === "dark" ? PALETTES.dark : PALETTES.light;
 
-  const brushTexture = createBrushTexture();
-  const strokeGeo = new THREE.PlaneGeometry(1, 0.46);
-  const strokeMat = new THREE.MeshBasicMaterial({
-    map: brushTexture,
-    color: 0xffffff,
-    alphaTest: 0.22,
-    side: THREE.DoubleSide
+  const initial = getTargetPalette();
+  let targetContours = localStorage.getItem("terrainContours") !== "off" ? 1.0 : 0.0;
+
+  const sharedUniforms = {
+    uTime: { value: 0 },
+    uLightDir: { value: new THREE.Vector3(-0.32, 0.34, -0.88).normalize() },
+    uSkyTop: { value: initial.skyTop.clone() },
+    uSkyHorizon: { value: initial.skyHorizon.clone() },
+    uGlowColor: { value: initial.glow.clone() },
+    uColorValley: { value: initial.valley.clone() },
+    uColorSlope: { value: initial.slope.clone() },
+    uColorPeak: { value: initial.peak.clone() },
+    uColorRim: { value: initial.rim.clone() },
+    uColorContour: { value: initial.contour.clone() },
+    uContourAlpha: { value: initial.contourAlpha },
+    uContours: { value: targetContours }
+  };
+
+  // 1. Dôme céleste dégradé + halo atmosphérique à l'horizon
+  const skyGeo = new THREE.SphereGeometry(180, 32, 20);
+  const skyMat = new THREE.ShaderMaterial({
+    side: THREE.BackSide,
+    depthWrite: false,
+    uniforms: sharedUniforms,
+    vertexShader: `
+      varying vec3 vDir;
+      void main() {
+        vDir = normalize(position);
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+      }
+    `,
+    fragmentShader: `
+      uniform vec3 uSkyTop;
+      uniform vec3 uSkyHorizon;
+      uniform vec3 uGlowColor;
+      uniform vec3 uLightDir;
+      varying vec3 vDir;
+      void main() {
+        vec3 d = normalize(vDir);
+        float h = clamp(d.y * 1.45 + 0.08, 0.0, 1.0);
+        vec3 col = mix(uSkyHorizon, uSkyTop, pow(h, 0.65));
+        float sunAmt = max(dot(d, normalize(uLightDir)), 0.0);
+        col += uGlowColor * pow(sunAmt, 10.0) * 0.28;
+        col += uGlowColor * pow(sunAmt, 42.0) * 0.22;
+        gl_FragColor = vec4(col, 1.0);
+      }
+    `
+  });
+  const skyDome = new THREE.Mesh(skyGeo, skyMat);
+  scene.add(skyDome);
+
+  // 2. Terrain 3D lisse haute résolution (180x160) calculé sur GPU
+  const terrainGeo = new THREE.PlaneGeometry(170, 150, 180, 160);
+  terrainGeo.rotateX(-Math.PI / 2);
+  terrainGeo.translate(0, 0, -22);
+
+  const terrainMat = new THREE.ShaderMaterial({
+    uniforms: sharedUniforms,
+    vertexShader: `
+      varying vec3 vWorldPos;
+      varying vec3 vNormal;
+      varying float vElevation;
+
+      float hash(vec2 p) {
+        return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123);
+      }
+
+      float noise(vec2 p) {
+        vec2 i = floor(p);
+        vec2 f = fract(p);
+        vec2 u = f * f * (3.0 - 2.0 * f);
+        return mix(
+          mix(hash(i + vec2(0.0, 0.0)), hash(i + vec2(1.0, 0.0)), u.x),
+          mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), u.x),
+          u.y
+        );
+      }
+
+      float fbm(vec2 p) {
+        float v = 0.0;
+        float a = 0.5;
+        mat2 rot = mat2(0.80, 0.60, -0.60, 0.80);
+        for (int i = 0; i < 5; i++) {
+          v += a * noise(p);
+          p = rot * p * 2.03 + vec2(11.3, 6.7);
+          a *= 0.5;
+        }
+        return v;
+      }
+
+      float getElevation(vec2 xz) {
+        vec2 p = xz * 0.038;
+        float base = fbm(p);
+        float ridge = 1.0 - abs(fbm(p * 1.38 + vec2(3.7, -2.4)) * 2.0 - 1.0);
+        ridge = pow(ridge, 1.9);
+        float valley = smoothstep(3.5, 30.0, abs(xz.x)) * 0.72 + 0.28;
+        float backRise = smoothstep(16.0, -68.0, xz.y) * 1.15 + 0.32;
+        float h = (base * 7.2 + ridge * 12.0) * valley * backRise;
+        h += sin(xz.x * 0.07) * cos(xz.y * 0.07) * 0.45;
+        return h - 3.6;
+      }
+
+      void main() {
+        vec3 pos = position;
+        float eps = 0.45;
+        float hC = getElevation(pos.xz);
+        float hR = getElevation(pos.xz + vec2(eps, 0.0));
+        float hF = getElevation(pos.xz + vec2(0.0, eps));
+        pos.y = hC;
+
+        vElevation = hC;
+        vNormal = normalize(vec3(hC - hR, eps, hC - hF));
+        vec4 worldPosition = modelMatrix * vec4(pos, 1.0);
+        vWorldPos = worldPosition.xyz;
+        gl_Position = projectionMatrix * viewMatrix * worldPosition;
+      }
+    `,
+    fragmentShader: `
+      uniform vec3 uLightDir;
+      uniform vec3 uSkyHorizon;
+      uniform vec3 uGlowColor;
+      uniform vec3 uColorValley;
+      uniform vec3 uColorSlope;
+      uniform vec3 uColorPeak;
+      uniform vec3 uColorRim;
+      uniform vec3 uColorContour;
+      uniform float uContourAlpha;
+      uniform float uContours;
+      uniform float uTime;
+
+      varying vec3 vWorldPos;
+      varying vec3 vNormal;
+      varying float vElevation;
+
+      void main() {
+        vec3 N = normalize(vNormal);
+        vec3 L = normalize(uLightDir);
+        vec3 V = normalize(cameraPosition - vWorldPos);
+        float dist = length(cameraPosition - vWorldPos);
+
+        // Éclairage doux + contre-jour sur les arêtes
+        float wrap = clamp((dot(N, L) + 0.45) / 1.45, 0.0, 1.0);
+        float fresnel = pow(1.0 - max(dot(N, V), 0.0), 3.0);
+        float hNorm = clamp((vElevation + 3.6) / 16.5, 0.0, 1.0);
+
+        vec3 col = mix(uColorValley, uColorSlope, smoothstep(0.05, 0.55, hNorm));
+        col = mix(col, uColorPeak, smoothstep(0.45, 0.95, hNorm) * (0.55 + 0.45 * wrap));
+        col *= (0.62 + 0.52 * wrap);
+
+        // Lueur rasante sur les crêtes
+        col += uColorRim * fresnel * (0.2 + 0.65 * hNorm) * 0.42;
+
+        // Courbes topographiques fines (optionnelles)
+        if (uContours > 0.01) {
+          float band = abs(fract(vElevation * 0.78) - 0.5);
+          float thickness = clamp(0.016 + dist * 0.00055, 0.016, 0.065);
+          float line = 1.0 - smoothstep(0.0, thickness, band);
+          float distFade = smoothstep(82.0, 16.0, dist);
+          col = mix(col, uColorContour, line * distFade * uContourAlpha * uContours);
+        }
+
+        // Brume de vallée + brouillard atmosphérique vers l'horizon
+        float fogDist = 1.0 - exp(-pow(dist * 0.0145, 2.0));
+        float valleyMist = exp(-max(vElevation + 2.2, 0.0) * 0.28) * 0.42 * smoothstep(8.0, 52.0, dist);
+        float fogFactor = clamp(fogDist + valleyMist, 0.0, 1.0);
+
+        float sunAlign = max(dot(-V, L), 0.0);
+        vec3 fogColor = mix(uSkyHorizon, uGlowColor, pow(sunAlign, 6.0) * 0.25);
+        col = mix(col, fogColor, fogFactor);
+
+        gl_FragColor = vec4(col, 1.0);
+      }
+    `
   });
 
-  // Fonction d'altitude pour la vallée 3D
-  function terrainHeight(x, z) {
-    const riverCenter = Math.sin(z * 0.14) * 4.2;
-    const distRiver = Math.abs(x - riverCenter);
-    const valley = Math.min(1, distRiver / 7.5);
-    const hills =
-      Math.sin(x * 0.14 + z * 0.08) * 1.9 +
-      Math.cos(z * 0.12 - x * 0.07) * 1.6 +
-      Math.sin(x * 0.32 - z * 0.24) * 0.55;
-    const mountainBack = z < -14 ? Math.pow((-14 - z) * 0.09, 1.7) * 3.8 : 0;
-    return hills * valley + mountainBack - 1.4;
+  const terrainMesh = new THREE.Mesh(terrainGeo, terrainMat);
+  scene.add(terrainMesh);
+
+  // 3. Fines particules atmosphériques flottantes
+  const pCount = 260;
+  const pPos = new Float32Array(pCount * 3);
+  for (let i = 0; i < pCount; i++) {
+    pPos[i * 3] = (Math.random() - 0.5) * 90;
+    pPos[i * 3 + 1] = Math.random() * 24 + 1;
+    pPos[i * 3 + 2] = (Math.random() - 0.5) * 90 - 15;
   }
+  const pGeo = new THREE.BufferGeometry();
+  pGeo.setAttribute("position", new THREE.BufferAttribute(pPos, 3));
+  const pMat = new THREE.PointsMaterial({
+    color: initial.particle.clone(),
+    size: 0.22,
+    transparent: true,
+    opacity: 0.45,
+    depthWrite: false
+  });
+  const particles = new THREE.Points(pGeo, pMat);
+  scene.add(particles);
 
-  // Génération des touches de peinture 3D (terrain, rivière, arbres, ciel/nuages)
-  const strokes = [];
-  let customPlyMode = false;
-  let instancedMesh = null;
+  window.addEventListener("contourtoggle", (e) => {
+    targetContours = e.detail.enabled ? 1.0 : 0.0;
+  });
 
-  function buildProceduralLandscape() {
-    strokes.length = 0;
-
-    // 1. Collines & vallée (2500 touches)
-    for (let i = 0; i < 2500; i++) {
-      const x = (Math.random() - 0.5) * 58;
-      const z = 8 - Math.random() * 54;
-      const y = terrainHeight(x, z);
-      const riverCenter = Math.sin(z * 0.14) * 4.2;
-      const isRiver = Math.abs(x - riverCenter) < 2.25 && z > -24;
-
-      const type = isRiver ? "river" : (z < -20 ? "mountain" : "hill");
-      strokes.push({
-        x,
-        y: isRiver ? -1.48 + Math.random() * 0.06 : y + Math.random() * 0.15,
-        z,
-        rx: isRiver ? -Math.PI / 2 + (Math.random() - 0.5) * 0.15 : -0.85 + (Math.random() - 0.5) * 0.55,
-        ry: (Math.random() - 0.5) * 0.9,
-        rz: (Math.random() - 0.5) * 0.5,
-        sx: isRiver ? 1.1 + Math.random() * 1.3 : 1.0 + Math.random() * 1.5,
-        sy: isRiver ? 0.65 + Math.random() * 0.4 : 0.75 + Math.random() * 0.85,
-        type,
-        seed: Math.random()
-      });
-    }
-
-    // 2. Bosquets / Cyprès impressionnistes (480 touches verticales)
-    const treeClusters = [
-      [-11, -3], [-8, -11], [10, -6], [14, -15], [-16, -16], [6, -19], [-4, -22]
-    ];
-    treeClusters.forEach(([cx, cz]) => {
-      for (let i = 0; i < 68; i++) {
-        const tx = cx + (Math.random() - 0.5) * 4.5;
-        const tz = cz + (Math.random() - 0.5) * 4.5;
-        const base = terrainHeight(tx, tz);
-        const h = Math.random() * 2.8;
-        strokes.push({
-          x: tx,
-          y: base + 0.4 + h,
-          z: tz,
-          rx: (Math.random() - 0.5) * 0.35,
-          ry: (Math.random() - 0.5) * 1.2,
-          rz: Math.PI / 2 + (Math.random() - 0.5) * 0.3,
-          sx: 0.9 + Math.random() * 0.9,
-          sy: 0.65 + Math.random() * 0.6,
-          type: "tree",
-          seed: Math.random()
-        });
-      }
-    });
-
-    // 3. Ciel, nuages & touches lumineuses (1100 touches en arrière-plan)
-    for (let i = 0; i < 1100; i++) {
-      const angle = (Math.random() - 0.5) * 2.1;
-      const dist = 34 + Math.random() * 22;
-      const x = Math.sin(angle) * dist * 1.35;
-      const z = -Math.cos(angle) * dist + 10;
-      const y = 3.2 + Math.random() * 22;
-      const isHighlight = Math.random() > 0.78;
-      strokes.push({
-        x, y, z,
-        rx: (Math.random() - 0.5) * 0.25,
-        ry: -angle * 0.6 + (Math.random() - 0.5) * 0.35,
-        rz: (Math.random() - 0.5) * 0.35,
-        sx: isHighlight ? 1.1 + Math.random() * 1.2 : 2.4 + Math.random() * 3.2,
-        sy: isHighlight ? 0.7 + Math.random() * 0.5 : 1.0 + Math.random() * 1.3,
-        type: isHighlight ? "highlight" : "sky",
-        seed: Math.random()
-      });
-    }
-
-    rebuildMeshFromStrokes();
-  }
-
-  function pickPaletteColor(stroke, isDark) {
-    const s = stroke.seed;
-    const c = new THREE.Color();
-
-    if (stroke.plyColor) {
-      return c.setRGB(stroke.plyColor[0], stroke.plyColor[1], stroke.plyColor[2]);
-    }
-
-    if (!isDark) {
-      // Palette Monet / Matinée lumineuse
-      if (stroke.type === "sky") {
-        const pal = ["#9dc1e6", "#b8d5ef", "#d6e5f2", "#f6ebd4", "#e7d8c9"];
-        c.set(pal[Math.floor(s * pal.length)]);
-      } else if (stroke.type === "highlight") {
-        const pal = ["#fff8e7", "#fde2a8", "#f6c98e", "#e8f2fc"];
-        c.set(pal[Math.floor(s * pal.length)]);
-      } else if (stroke.type === "mountain") {
-        const pal = ["#7b92a6", "#8ea5b2", "#9fb4b0", "#6e8699"];
-        c.set(pal[Math.floor(s * pal.length)]);
-      } else if (stroke.type === "river") {
-        const pal = ["#79a7c7", "#a9cde3", "#f7e5be", "#8fb8d6"];
-        c.set(pal[Math.floor(s * pal.length)]);
-      } else if (stroke.type === "tree") {
-        const pal = ["#2d533c", "#3c6b4b", "#4f7d52", "#223f2e"];
-        c.set(pal[Math.floor(s * pal.length)]);
-      } else {
-        const pal = ["#64884c", "#7fa059", "#9ab56c", "#c6b96e", "#527541"];
-        c.set(pal[Math.floor(s * pal.length)]);
-      }
-    } else {
-      // Palette Nuit Étoilée (Van Gogh / Bleu nuit & Or)
-      if (stroke.type === "sky") {
-        const pal = ["#0c1730", "#13264d", "#1d3b70", "#101e3d", "#244c85"];
-        c.set(pal[Math.floor(s * pal.length)]);
-      } else if (stroke.type === "highlight") {
-        const pal = ["#fbbf24", "#fde68a", "#7dd3fc", "#38bdf8"];
-        c.set(pal[Math.floor(s * pal.length)]);
-      } else if (stroke.type === "mountain") {
-        const pal = ["#142138", "#1d2f4d", "#101a2e"];
-        c.set(pal[Math.floor(s * pal.length)]);
-      } else if (stroke.type === "river") {
-        const pal = ["#1d4d7a", "#38bdf8", "#f59e0b", "#133252"];
-        c.set(pal[Math.floor(s * pal.length)]);
-      } else if (stroke.type === "tree") {
-        const pal = ["#0a161b", "#0f2224", "#16302f"];
-        c.set(pal[Math.floor(s * pal.length)]);
-      } else {
-        const pal = ["#12242c", "#18333a", "#1f4245", "#0e1d26"];
-        c.set(pal[Math.floor(s * pal.length)]);
-      }
-    }
-    return c;
-  }
-
-  function rebuildMeshFromStrokes() {
-    if (instancedMesh) {
-      scene.remove(instancedMesh);
-      instancedMesh.dispose();
-    }
-
-    instancedMesh = new THREE.InstancedMesh(strokeGeo, strokeMat, strokes.length);
-    const dummy = new THREE.Object3D();
-
-    for (let i = 0; i < strokes.length; i++) {
-      const st = strokes[i];
-      dummy.position.set(st.x, st.y, st.z);
-      dummy.rotation.set(st.rx, st.ry, st.rz);
-      dummy.scale.set(st.sx, st.sy, 1);
-      dummy.updateMatrix();
-      instancedMesh.setMatrixAt(i, dummy.matrix);
-    }
-    instancedMesh.instanceMatrix.needsUpdate = true;
-    scene.add(instancedMesh);
-    applyThemeColors();
-  }
-
-  function applyThemeColors() {
-    const isDark = document.documentElement.getAttribute("data-theme") === "dark";
-    const bgHex = isDark ? 0x080d17 : 0xdce7f0;
-    scene.background = new THREE.Color(bgHex);
-    scene.fog = new THREE.FogExp2(bgHex, customPlyMode ? 0.008 : 0.017);
-
-    if (!instancedMesh) return;
-    for (let i = 0; i < strokes.length; i++) {
-      instancedMesh.setColorAt(i, pickPaletteColor(strokes[i], isDark));
-    }
-    if (instancedMesh.instanceColor) instancedMesh.instanceColor.needsUpdate = true;
-  }
-
-  // Support simple de chargement de fichier .ply (ASCII) -> converti en touches d'huile 3D
-  function loadPlyFile(file) {
-    const reader = new FileReader();
-    reader.onload = () => {
-      const text = String(reader.result || "");
-      const headerEnd = text.indexOf("end_header");
-      if (headerEnd === -1) return;
-
-      const header = text.slice(0, headerEnd);
-      if (header.includes("format binary")) {
-        alert("Ce chargeur léger supporte les fichiers .ply en format ASCII.");
-        return;
-      }
-
-      const lines = text.slice(headerEnd + 10).trim().split(/\r?\n/);
-      const maxStrokes = 8000;
-      const step = Math.max(1, Math.floor(lines.length / maxStrokes));
-      const pts = [];
-
-      let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity, minZ = Infinity, maxZ = -Infinity;
-      for (let i = 0; i < lines.length; i += step) {
-        const parts = lines[i].trim().split(/\s+/).map(Number);
-        if (parts.length < 3 || Number.isNaN(parts[0])) continue;
-        const [x, y, z] = parts;
-        const r = parts.length >= 6 ? (parts[3] > 1 ? parts[3] / 255 : Math.max(0, Math.min(1, 0.5 + parts[3] * 0.28))) : 0.7;
-        const g = parts.length >= 6 ? (parts[4] > 1 ? parts[4] / 255 : Math.max(0, Math.min(1, 0.5 + parts[4] * 0.28))) : 0.78;
-        const b = parts.length >= 6 ? (parts[5] > 1 ? parts[5] / 255 : Math.max(0, Math.min(1, 0.5 + parts[5] * 0.28))) : 0.85;
-        pts.push({ x, y, z, col: [r, g, b] });
-        if (x < minX) minX = x; if (x > maxX) maxX = x;
-        if (y < minY) minY = y; if (y > maxY) maxY = y;
-        if (z < minZ) minZ = z; if (z > maxZ) maxZ = z;
-      }
-
-      if (pts.length < 10) return;
-      const cx = (minX + maxX) / 2, cy = (minY + maxY) / 2, cz = (minZ + maxZ) / 2;
-      const span = Math.max(maxX - minX, maxY - minY, maxZ - minZ) || 1;
-      const scale = 14 / span;
-
-      strokes.length = 0;
-      pts.forEach((p) => {
-        strokes.push({
-          x: (p.x - cx) * scale,
-          y: (p.y - cy) * scale + 2.5,
-          z: (p.z - cz) * scale - 2,
-          rx: (Math.random() - 0.5) * 1.4,
-          ry: (Math.random() - 0.5) * 1.4,
-          rz: (Math.random() - 0.5) * 1.4,
-          sx: 0.42 + Math.random() * 0.35,
-          sy: 0.32 + Math.random() * 0.25,
-          type: "ply",
-          seed: Math.random(),
-          plyColor: p.col
-        });
-      });
-
-      customPlyMode = true;
-      rebuildMeshFromStrokes();
-    };
-    reader.readAsText(file);
-  }
-
-  buildProceduralLandscape();
-  window.addEventListener("themechange", applyThemeColors);
-  window.addEventListener("loadplyfile", (e) => loadPlyFile(e.detail.file));
-
-  // Parallaxe souris + avance douce au scroll + orbite libre en mode "Vue 3D"
+  // Parallaxe souris + vol doux au scroll + orbite libre en mode Vue 3D
   let mouseX = 0, mouseY = 0;
   let orbitYaw = 0, orbitPitch = 0;
   let isDragging = false, prevX = 0, prevY = 0;
@@ -530,7 +474,7 @@ function initSplatOilLandscape() {
   window.addEventListener("pointermove", (e) => {
     if (!isDragging) return;
     orbitYaw += (e.clientX - prevX) * 0.006;
-    orbitPitch = Math.max(-0.45, Math.min(0.45, orbitPitch + (e.clientY - prevY) * 0.004));
+    orbitPitch = Math.max(-0.35, Math.min(0.45, orbitPitch + (e.clientY - prevY) * 0.004));
     prevX = e.clientX;
     prevY = e.clientY;
   });
@@ -547,17 +491,37 @@ function initSplatOilLandscape() {
   function animate() {
     requestAnimationFrame(animate);
     const t = clock.getElapsedTime();
+    sharedUniforms.uTime.value = t;
+
+    // Transition douce des couleurs lors du switch Clair / Sombre
+    const pal = getTargetPalette();
+    sharedUniforms.uSkyTop.value.lerp(pal.skyTop, 0.06);
+    sharedUniforms.uSkyHorizon.value.lerp(pal.skyHorizon, 0.06);
+    sharedUniforms.uGlowColor.value.lerp(pal.glow, 0.06);
+    sharedUniforms.uColorValley.value.lerp(pal.valley, 0.06);
+    sharedUniforms.uColorSlope.value.lerp(pal.slope, 0.06);
+    sharedUniforms.uColorPeak.value.lerp(pal.peak, 0.06);
+    sharedUniforms.uColorRim.value.lerp(pal.rim, 0.06);
+    sharedUniforms.uColorContour.value.lerp(pal.contour, 0.06);
+    sharedUniforms.uContourAlpha.value += (pal.contourAlpha - sharedUniforms.uContourAlpha.value) * 0.06;
+    sharedUniforms.uContours.value += (targetContours - sharedUniforms.uContours.value) * 0.08;
+    pMat.color.lerp(pal.particle, 0.06);
+
     const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
     const scrollProgress = Math.min(1, window.scrollY / maxScroll);
 
-    const targetX = mouseX * 2.2 + Math.sin(t * 0.18) * 0.5 + orbitYaw * 6;
-    const targetY = 3.6 - mouseY * 0.8 - scrollProgress * 1.1 + orbitPitch * 4;
-    const targetZ = 13.5 - scrollProgress * 6.5;
+    const targetX = mouseX * 3.8 + Math.sin(t * 0.14) * 0.9 + orbitYaw * 9.0;
+    const targetY = 10.5 - mouseY * 1.4 - scrollProgress * 2.2 + orbitPitch * 6.0;
+    const targetZ = 30.0 - scrollProgress * 14.0;
 
     camera.position.x += (targetX - camera.position.x) * 0.04;
     camera.position.y += (targetY - camera.position.y) * 0.04;
     camera.position.z += (targetZ - camera.position.z) * 0.04;
-    camera.lookAt(mouseX * 1.2 + orbitYaw * 2, 1.4 - scrollProgress * 0.6, -12);
+    camera.lookAt(mouseX * 1.6 + orbitYaw * 3.0, 3.2 - scrollProgress * 1.2, -26);
+
+    skyDome.position.copy(camera.position);
+    particles.rotation.y = t * 0.015;
+    particles.position.y = Math.sin(t * 0.3) * 0.4;
 
     renderer.render(scene, camera);
   }
